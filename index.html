@@ -1,233 +1,175 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TugasKu - Catatan Tugas & Pengingat Deadline</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TugasKu by Erick - Catatan Tugas & Pengingat Deadline</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/906/906334.png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.3s, color 0.3s; }
     .dark-mode { background-color: #0f172a; color: #f8fafc; }
     .dark-mode .dark-card { background-color: #1e293b; border-color: #334155; color: #f8fafc; }
     .dark-mode .dark-input { background-color: #0f172a; border-color: #334155; color: #f8fafc; }
+    .dark-mode .dark-muted { color: #94a3b8; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 min-h-screen">
 
   <!-- HALAMAN LOGIN & DAFTAR AKUN -->
-  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500">
-    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-7 sm:p-8">
+  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
       <div class="text-center mb-6">
-        <div class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg shadow-indigo-200">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <h1 class="text-2xl font-extrabold text-slate-900">TugasKu</h1>
-        <p class="text-xs text-slate-500 mt-1">Catatan Tugas & Pengingat Deadline Siswa / Mahasiswa</p>
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-900 text-white text-2xl mb-3">🎓</div>
+        <h1 class="text-2xl font-bold text-blue-950">TugasKu by Erick</h1>
+        <p class="text-sm text-slate-500 mt-1">Catatan Tugas & Pengingat Deadline</p>
       </div>
 
-      <!-- Tab Switcher -->
-      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6">
-        <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 text-sm font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition">
-          Masuk
-        </button>
-        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 text-sm font-bold rounded-lg text-slate-500 hover:text-slate-700 transition">
-          Daftar Akun
-        </button>
+      <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-5">
+        <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 text-sm font-semibold rounded-lg bg-white text-blue-900 shadow-sm">Masuk</button>
+        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 text-sm font-semibold rounded-lg text-slate-600">Daftar Akun</button>
       </div>
 
-      <!-- Alert Pesan Auth -->
-      <div id="authAlert" class="hidden mb-4 p-3 rounded-xl text-xs font-semibold"></div>
-
-      <!-- Form Login -->
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Gmail / Email</label>
-          <input type="email" id="loginEmail" required placeholder="nama@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+          <input type="email" id="loginEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-          <div class="relative">
-            <input type="password" id="loginPassword" required placeholder="Masukkan password" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button type="button" onclick="togglePass('loginPassword')" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600">
-              <i class="fa-regular fa-eye"></i>
-            </button>
-          </div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
         </div>
-        <div class="flex justify-end">
-          <button type="button" onclick="handleForgotPassword()" class="text-xs font-semibold text-indigo-600 hover:underline">Lupa Password?</button>
-        </div>
-        <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 text-sm transition">
-          Masuk ke Aplikasi
-        </button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm transition">Masuk ke Aplikasi</button>
       </form>
 
-      <!-- Form Daftar Akun -->
-      <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
-          <input type="text" id="regName" required placeholder="Contoh: Erik Dako" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+          <input type="text" id="regName" required placeholder="Contoh: Erick" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Gmail / Email</label>
-          <input type="email" id="regEmail" required placeholder="nama@gmail.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+          <input type="email" id="regEmail" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Buat Password (Min. 6 Karakter)</label>
-          <div class="relative">
-            <input type="password" id="regPassword" minlength="6" required placeholder="Minimal 6 karakter" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <button type="button" onclick="togglePass('regPassword')" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600">
-              <i class="fa-regular fa-eye"></i>
-            </button>
-          </div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password (min. 6 karakter)</label>
+          <input type="password" id="regPassword" minlength="6" required placeholder="Buat password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600">
         </div>
-        <button type="submit" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 text-sm transition">
-          Daftar & Mulai Catat Tugas
-        </button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm transition">Daftar & Masuk</button>
       </form>
 
-      <!-- Mode Tamu -->
-      <div class="mt-5 pt-4 border-t border-slate-100">
-        <button type="button" onclick="loginGuest()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-user-clock text-slate-500"></i> Masuk Cepat Tanpa Daftar (Mode Tamu)
+      <div class="mt-5 pt-4 border-t border-slate-200 text-center">
+        <button type="button" onclick="loginAsGuest()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+          Masuk Cepat Tanpa Daftar (Mode Tamu)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- HALAMAN UTAMA APLIKASI -->
-  <div id="appScreen" class="hidden pb-20">
-    <!-- Navbar -->
-    <header class="bg-white dark-card border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 bg-indigo-600 text-white rounded-xl flex items-center justify-center text-lg">
-            <i class="fa-solid fa-graduation-cap"></i>
-          </div>
-          <div>
-            <h1 class="font-extrabold text-base leading-tight">TugasKu</h1>
-            <p id="userGreeting" class="text-[11px] text-slate-500">Halo, Mahasiswa!</p>
-          </div>
+  <!-- HALAMAN UTAMA (DASHBOARD) -->
+  <div id="appScreen" class="hidden max-w-4xl mx-auto p-4 sm:p-6">
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center text-xl">🎓</div>
+        <div>
+          <h1 class="text-lg font-bold leading-tight">TugasKu by Erick</h1>
+          <p id="userGreeting" class="text-xs text-slate-500 dark-muted">Halo, Pengguna!</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="requestNotifPermission()" title="Aktifkan Pengingat Notifikasi" class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 hover:bg-amber-100 flex items-center justify-center text-sm transition">
-            <i class="fa-solid fa-bell"></i>
-          </button>
-          <button type="button" onclick="toggleDarkMode()" title="Mode Gelap / Terang" class="w-9 h-9 rounded-xl bg-slate-100 dark-input text-slate-600 flex items-center justify-center text-sm transition">
-            <i id="themeIcon" class="fa-solid fa-moon"></i>
-          </button>
-          <button type="button" onclick="handleLogout()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-right-from-bracket"></i> Keluar
-          </button>
-        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="requestNotif()" title="Aktifkan Pengingat Notifikasi" class="p-2.5 rounded-xl bg-white dark-card border border-slate-200 text-sm hover:bg-slate-100">🔔</button>
+        <button type="button" onclick="toggleDarkMode()" title="Mode Gelap / Terang" class="p-2.5 rounded-xl bg-white dark-card border border-slate-200 text-sm hover:bg-slate-100">🌓</button>
+        <button type="button" onclick="logout()" class="px-3.5 py-2 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-semibold hover:bg-red-100">Keluar</button>
       </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 pt-6">
-      <!-- Banner Pengingat Mendesak -->
-      <div id="urgentBanner" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
-        <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg mt-0.5"></i>
-        <div class="text-xs text-amber-900">
-          <p class="font-bold">Perhatian! Ada tugas mendekati deadline:</p>
-          <p id="urgentBannerText" class="mt-0.5"></p>
-        </div>
+    <!-- BANNER PERINGATAN MENDESAK -->
+    <div id="urgentBanner" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-sm font-medium">
+        <span>⚠️</span>
+        <span id="urgentBannerText">Ada tugas yang akan jatuh tempo dalam kurang dari 24 jam!</span>
       </div>
+    </div>
 
-      <!-- Statistik Ringkas -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200">
-          <p class="text-[11px] font-semibold text-slate-400">Total Tugas</p>
-          <p id="statTotal" class="text-2xl font-extrabold mt-1">0</p>
-        </div>
-        <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200">
-          <p class="text-[11px] font-semibold text-amber-500">Belum Selesai</p>
-          <p id="statPending" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
-        </div>
-        <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200">
-          <p class="text-[11px] font-semibold text-rose-500">Mendesak (&lt;24 Jam)</p>
-          <p id="statUrgent" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
-        </div>
-        <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200">
-          <p class="text-[11px] font-semibold text-emerald-500">Selesai</p>
-          <p id="statDone" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
-        </div>
+    <!-- KARTU STATISTIK -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 dark-muted">Total Tugas</p>
+        <p id="statTotal" class="text-2xl font-bold text-blue-900 mt-1">0</p>
       </div>
-
-      <!-- Filter & Tombol Tambah -->
-      <div class="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center mb-5">
-        <div class="flex flex-1 gap-2">
-          <div class="relative flex-1">
-            <i class="fa-solid fa-search absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-            <input type="text" id="searchInput" oninput="renderTasks()" placeholder="Cari judul tugas atau mata kuliah..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 bg-white dark-card text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <select id="filterStatus" onchange="renderTasks()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white dark-card text-xs font-bold focus:outline-none">
-            <option value="all">Semua Status</option>
-            <option value="pending">Belum Selesai</option>
-            <option value="urgent">Mendesak (&lt;24 Jam)</option>
-            <option value="done">Selesai</option>
-          </select>
-        </div>
-        <button type="button" onclick="openTaskModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md shadow-indigo-200 text-sm flex items-center justify-center gap-2 transition">
-          <i class="fa-solid fa-plus"></i> Tambah Tugas Baru
-        </button>
+      <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 dark-muted">Belum Selesai</p>
+        <p id="statPending" class="text-2xl font-bold text-amber-600 mt-1">0</p>
       </div>
-
-      <!-- Daftar Kartu Tugas -->
-      <div id="taskListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden text-center py-14 bg-white dark-card rounded-3xl border border-dashed border-slate-300">
-        <div class="w-14 h-14 bg-indigo-50 text-indigo-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3">
-          <i class="fa-solid fa-clipboard-check"></i>
-        </div>
-        <h3 class="font-bold text-base">Belum ada tugas tercatat</h3>
-        <p class="text-xs text-slate-500 mt-1 mb-4">Klik tombol "Tambah Tugas Baru" untuk mulai menyimpan jadwal tugasmu.</p>
-        <button type="button" onclick="openTaskModal()" class="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl">+ Buat Tugas Pertama</button>
+      <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 dark-muted">Mendesak (&lt;24j)</p>
+        <p id="statUrgent" class="text-2xl font-bold text-red-600 mt-1">0</p>
       </div>
-    </main>
+      <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500 dark-muted">Selesai</p>
+        <p id="statDone" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- PENCARIAN, FILTER, & TOMBOL TAMBAH -->
+    <div class="flex flex-col sm:flex-row gap-3 mb-5">
+      <input type="text" id="searchInput" oninput="renderTasks()" placeholder="Cari judul tugas atau mata kuliah..." class="flex-1 px-4 py-2.5 rounded-xl bg-white dark-input border border-slate-200 text-sm focus:outline-none focus:border-blue-600">
+      <select id="filterStatus" onchange="renderTasks()" class="px-3.5 py-2.5 rounded-xl bg-white dark-input border border-slate-200 text-sm focus:outline-none">
+        <option value="all">Semua Status</option>
+        <option value="pending">Belum Selesai</option>
+        <option value="urgent">Mendesak (&lt;24 Jam)</option>
+        <option value="done">Sudah Selesai</option>
+      </select>
+      <button type="button" onclick="openTaskModal()" class="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-semibold text-sm shadow-sm transition">
+        + Tambah Tugas Baru
+      </button>
+    </div>
+
+    <!-- DAFTAR TUGAS -->
+    <div id="taskList" class="space-y-3"></div>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT TUGAS -->
-  <div id="taskModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white dark-card w-full max-w-md rounded-3xl p-6 shadow-2xl">
+  <!-- MODAL FORM TAMBAH / EDIT TUGAS -->
+  <div id="taskModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white dark-card w-full max-w-md rounded-2xl shadow-xl border border-slate-200 p-6">
       <div class="flex items-center justify-between mb-4">
-        <h2 id="modalTitle" class="font-extrabold text-lg">Tambah Tugas Baru</h2>
-        <button type="button" onclick="closeTaskModal()" class="w-8 h-8 rounded-full bg-slate-100 dark-input text-slate-500 flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <h2 id="modalTitle" class="text-lg font-bold">Tambah Tugas Baru</h2>
+        <button type="button" onclick="closeTaskModal()" class="text-slate-400 hover:text-slate-600 text-xl">&times;</button>
       </div>
       <form onsubmit="saveTask(event)" class="space-y-3.5">
-        <input type="hidden" id="taskId" />
+        <input type="hidden" id="editTaskId">
         <div>
-          <label class="block text-xs font-bold mb-1">Nama / Judul Tugas *</label>
-          <input type="text" id="taskTitle" required placeholder="Contoh: Makalah Manajemen Kurikulum" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark-input text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold mb-1">Judul Tugas</label>
+          <input type="text" id="taskTitle" required placeholder="Contoh: Makalah Manajemen Kurikulum" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark-input text-sm">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Mata Kuliah / Mapel *</label>
-            <input type="text" id="taskSubject" required placeholder="Contoh: Supervisi Pendidikan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark-input text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label class="block text-xs font-semibold mb-1">Mata Kuliah / Mapel</label>
+            <input type="text" id="taskCourse" required placeholder="Contoh: Manajemen" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark-input text-sm">
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Prioritas</label>
-            <select id="taskPriority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark-input text-sm focus:outline-none">
-              <option value="Tinggi">Tinggi (Wajib Cepat)</option>
+            <label class="block text-xs font-semibold mb-1">Prioritas</label>
+            <select id="taskPriority" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark-input text-sm">
+              <option value="Tinggi">Tinggi</option>
               <option value="Sedang" selected>Sedang</option>
               <option value="Rendah">Rendah</option>
             </select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">Tanggal & Jam Deadline *</label>
-          <input type="datetime-local" id="taskDeadline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark-input text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label class="block text-xs font-semibold mb-1">Tanggal & Jam Deadline</label>
+          <input type="datetime-local" id="taskDeadline" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark-input text-sm">
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">Catatan Tambahan / Link Pengumpulan</label>
-          <textarea id="taskNotes" rows="2" placeholder="Contoh: Kumpul PDF di Google Classroom sebelum jam 23.59" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark-input text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <label class="block text-xs font-semibold mb-1">Catatan / Link Pengumpulan (Opsional)</label>
+          <textarea id="taskNotes" rows="2" placeholder="Link Google Classroom atau keterangan tambahan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark-input text-sm"></textarea>
         </div>
-        <div class="pt-2 flex gap-2">
-          <button type="button" onclick="closeTaskModal()" class="flex-1 py-2.5 bg-slate-100 dark-input font-bold rounded-xl text-xs">Batal</button>
-          <button type="submit" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Tugas</button>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeTaskModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800">Simpan Tugas</button>
         </div>
       </form>
     </div>
@@ -235,253 +177,193 @@
 
   <script>
     let currentUser = null;
-    let tasks = [];
-    let reminderInterval = null;
+    let notifiedTasks = new Set();
 
-    // Inisialisasi saat halaman dimuat
-    window.addEventListener('DOMContentLoaded', () => {
+    function init() {
+      if (localStorage.getItem('tugasku_dark') === 'true') {
+        document.body.classList.add('dark-mode');
+      }
       const savedSession = localStorage.getItem('tugasku_session');
       if (savedSession) {
         currentUser = JSON.parse(savedSession);
         showApp();
       }
-      if (localStorage.getItem('tugasku_dark') === 'true') {
-        document.body.classList.add('dark-mode');
-        document.getElementById('themeIcon').className = 'fa-solid fa-sun';
-      }
-    });
+      setInterval(() => {
+        if (currentUser) renderTasks();
+      }, 30000);
+    }
 
-    // Pindah Tab Login / Daftar Akun
     function switchAuthTab(tab) {
-      const loginForm = document.getElementById('loginForm');
-      const registerForm = document.getElementById('registerForm');
-      const tabLogin = document.getElementById('tabLogin');
-      const tabRegister = document.getElementById('tabRegister');
-      hideAuthAlert();
-
-      if (tab === 'login') {
-        loginForm.classList.remove('hidden');
-        registerForm.classList.add('hidden');
-        tabLogin.className = 'py-2 text-sm font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition';
-        tabRegister.className = 'py-2 text-sm font-bold rounded-lg text-slate-500 hover:text-slate-700 transition';
-      } else {
-        loginForm.classList.add('hidden');
-        registerForm.classList.remove('hidden');
-        tabRegister.className = 'py-2 text-sm font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition';
-        tabLogin.className = 'py-2 text-sm font-bold rounded-lg text-slate-500 hover:text-slate-700 transition';
-      }
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLogin').className = isLogin
+        ? 'py-2 text-sm font-semibold rounded-lg bg-white text-blue-900 shadow-sm'
+        : 'py-2 text-sm font-semibold rounded-lg text-slate-600';
+      document.getElementById('tabRegister').className = !isLogin
+        ? 'py-2 text-sm font-semibold rounded-lg bg-white text-blue-900 shadow-sm'
+        : 'py-2 text-sm font-semibold rounded-lg text-slate-600';
     }
 
-    function showAuthAlert(msg, isSuccess = false) {
-      const alertBox = document.getElementById('authAlert');
-      alertBox.textContent = msg;
-      alertBox.className = `mb-4 p-3 rounded-xl text-xs font-semibold ${isSuccess ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}`;
-      alertBox.classList.remove('hidden');
-    }
-
-    function hideAuthAlert() {
-      document.getElementById('authAlert').classList.add('hidden');
-    }
-
-    function togglePass(inputId) {
-      const input = document.getElementById(inputId);
-      input.type = input.type === 'password' ? 'text' : 'password';
-    }
-
-    // Proses Daftar Akun
     function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const password = document.getElementById('regPassword').value;
-
-      const users = JSON.parse(localStorage.getItem('tugasku_users') || '[]');
-      if (users.some(u => u.email === email)) {
-        showAuthAlert('Email ini sudah terdaftar. Silakan masuk di tab Masuk.');
+      const users = JSON.parse(localStorage.getItem('tugasku_users') || '{}');
+      if (users[email]) {
+        alert('Email sudah terdaftar. Silakan masuk.');
+        switchAuthTab('login');
         return;
       }
-
-      const newUser = { name, email, password };
-      users.push(newUser);
+      users[email] = { name, email, password };
       localStorage.setItem('tugasku_users', JSON.stringify(users));
-
       currentUser = { name, email };
       localStorage.setItem('tugasku_session', JSON.stringify(currentUser));
       showApp();
     }
 
-    // Proses Login
     function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const password = document.getElementById('loginPassword').value;
-
-      const users = JSON.parse(localStorage.getItem('tugasku_users') || '[]');
-      const found = users.find(u => u.email === email && u.password === password);
-
-      if (!found) {
-        showAuthAlert('Email atau password salah. Jika belum punya akun, ketuk tab Daftar Akun.');
+      const users = JSON.parse(localStorage.getItem('tugasku_users') || '{}');
+      if (!users[email] || users[email].password !== password) {
+        alert('Email atau password salah.');
         return;
       }
-
-      currentUser = { name: found.name, email: found.email };
+      currentUser = { name: users[email].name, email };
       localStorage.setItem('tugasku_session', JSON.stringify(currentUser));
       showApp();
     }
 
-    function handleForgotPassword() {
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      if (!email) {
-        showAuthAlert('Ketik alamat email Anda terlebih dahulu di kolom email, lalu klik Lupa Password.');
-        return;
-      }
-      const users = JSON.parse(localStorage.getItem('tugasku_users') || '[]');
-      const found = users.find(u => u.email === email);
-      if (found) {
-        showAuthAlert(`Password akun Anda adalah: "${found.password}"`, true);
-      } else {
-        showAuthAlert('Email tidak ditemukan. Silakan daftar akun baru.');
-      }
-    }
-
-    function loginGuest() {
-      currentUser = { name: 'Pengguna Tamu', email: 'guest@tugasku.local' };
+    function loginAsGuest() {
+      currentUser = { name: 'Tamu', email: 'guest_local' };
       localStorage.setItem('tugasku_session', JSON.stringify(currentUser));
       showApp();
     }
 
-    function handleLogout() {
+    function logout() {
       localStorage.removeItem('tugasku_session');
       currentUser = null;
-      if (reminderInterval) clearInterval(reminderInterval);
       document.getElementById('appScreen').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
     }
 
-    // Tampilkan Dashboard Aplikasi
     function showApp() {
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('userGreeting').textContent = `Halo, ${currentUser.name}`;
-      loadTasks();
-      startReminderChecker();
+      document.getElementById('userGreeting').textContent = `Halo, ${currentUser.name}!`;
+      renderTasks();
     }
 
     function getStorageKey() {
-      return `tugasku_data_${currentUser.email}`;
+      return `tugasku_tasks_${currentUser.email}`;
     }
 
-    function loadTasks() {
-      tasks = JSON.parse(localStorage.getItem(getStorageKey()) || '[]');
-      renderTasks();
+    function getTasks() {
+      return JSON.parse(localStorage.getItem(getStorageKey()) || '[]');
     }
 
-    function persistTasks() {
+    function setTasks(tasks) {
       localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
-      renderTasks();
     }
 
-    // Modal Tambah / Edit
     function openTaskModal(taskId = null) {
-      const modal = document.getElementById('taskModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
+      document.getElementById('taskModal').classList.remove('hidden');
       if (taskId) {
-        const t = tasks.find(item => item.id === taskId);
+        const task = getTasks().find(t => t.id === taskId);
         document.getElementById('modalTitle').textContent = 'Edit Tugas';
-        document.getElementById('taskId').value = t.id;
-        document.getElementById('taskTitle').value = t.title;
-        document.getElementById('taskSubject').value = t.subject;
-        document.getElementById('taskPriority').value = t.priority;
-        document.getElementById('taskDeadline').value = t.deadline;
-        document.getElementById('taskNotes').value = t.notes || '';
+        document.getElementById('editTaskId').value = task.id;
+        document.getElementById('taskTitle').value = task.title;
+        document.getElementById('taskCourse').value = task.course;
+        document.getElementById('taskPriority').value = task.priority;
+        document.getElementById('taskDeadline').value = task.deadline;
+        document.getElementById('taskNotes').value = task.notes || '';
       } else {
         document.getElementById('modalTitle').textContent = 'Tambah Tugas Baru';
-        document.getElementById('taskId').value = '';
+        document.getElementById('editTaskId').value = '';
         document.getElementById('taskTitle').value = '';
-        document.getElementById('taskSubject').value = '';
+        document.getElementById('taskCourse').value = '';
         document.getElementById('taskPriority').value = 'Sedang';
-        const tomorrow = new Date(Date.now() + 86400000);
-        tomorrow.setMinutes(tomorrow.getMinutes() - tomorrow.getTimezoneOffset());
-        document.getElementById('taskDeadline').value = tomorrow.toISOString().slice(0, 16);
+        document.getElementById('taskDeadline').value = '';
         document.getElementById('taskNotes').value = '';
       }
     }
 
     function closeTaskModal() {
-      const modal = document.getElementById('taskModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('taskModal').classList.add('hidden');
     }
 
     function saveTask(e) {
       e.preventDefault();
-      const id = document.getElementById('taskId').value;
-      const title = document.getElementById('taskTitle').value.trim();
-      const subject = document.getElementById('taskSubject').value.trim();
-      const priority = document.getElementById('taskPriority').value;
-      const deadline = document.getElementById('taskDeadline').value;
-      const notes = document.getElementById('taskNotes').value.trim();
-
-      if (id) {
-        const idx = tasks.findIndex(t => t.id === id);
-        if (idx !== -1) {
-          tasks[idx] = { ...tasks[idx], title, subject, priority, deadline, notes };
-        }
+      const tasks = getTasks();
+      const editId = document.getElementById('editTaskId').value;
+      const data = {
+        id: editId || Date.now().toString(),
+        title: document.getElementById('taskTitle').value.trim(),
+        course: document.getElementById('taskCourse').value.trim(),
+        priority: document.getElementById('taskPriority').value,
+        deadline: document.getElementById('taskDeadline').value,
+        notes: document.getElementById('taskNotes').value.trim(),
+        done: editId ? (tasks.find(t => t.id === editId)?.done || false) : false
+      };
+      if (editId) {
+        const idx = tasks.findIndex(t => t.id === editId);
+        tasks[idx] = data;
       } else {
-        tasks.push({
-          id: Date.now().toString(),
-          title,
-          subject,
-          priority,
-          deadline,
-          notes,
-          done: false,
-          notified: false
-        });
+        tasks.push(data);
       }
-      persistTasks();
+      setTasks(tasks);
       closeTaskModal();
+      renderTasks();
     }
 
-    function toggleTaskDone(id) {
-      const idx = tasks.findIndex(t => t.id === id);
-      if (idx !== -1) {
-        tasks[idx].done = !tasks[idx].done;
-        persistTasks();
-      }
+    function toggleDone(id) {
+      const tasks = getTasks().map(t => t.id === id ? { ...t, done: !t.done } : t);
+      setTasks(tasks);
+      renderTasks();
     }
 
     function deleteTask(id) {
-      if (confirm('Hapus tugas ini?')) {
-        tasks = tasks.filter(t => t.id !== id);
-        persistTasks();
-      }
+      if (!confirm('Hapus tugas ini?')) return;
+      const tasks = getTasks().filter(t => t.id !== id);
+      setTasks(tasks);
+      renderTasks();
     }
 
-    // Render Kartu & Statistik
-    function renderTasks() {
-      const search = document.getElementById('searchInput').value.toLowerCase();
-      const filter = document.getElementById('filterStatus').value;
-      const container = document.getElementById('taskListContainer');
-      const emptyState = document.getElementById('emptyState');
+    function getCountdownInfo(deadlineStr, isDone) {
+      if (isDone) return { text: 'Selesai', badge: 'bg-emerald-100 text-emerald-700', urgent: false };
+      const diff = new Date(deadlineStr) - new Date();
+      if (diff <= 0) return { text: 'Terlewat Deadline', badge: 'bg-red-100 text-red-700', urgent: true };
+      const mins = Math.floor(diff / 60000);
+      const hrs = Math.floor(mins / 60);
+      const days = Math.floor(hrs / 24);
+      const isUrgent = hrs < 24;
+      if (days > 0) return { text: `${days} hari ${hrs % 24} jam lagi`, badge: 'bg-blue-100 text-blue-700', urgent: false };
+      if (hrs > 0) return { text: `${hrs} jam ${mins % 60} menit lagi`, badge: 'bg-amber-100 text-amber-800', urgent: isUrgent };
+      return { text: `${mins} menit lagi`, badge: 'bg-red-100 text-red-700', urgent: true };
+    }
 
-      const now = Date.now();
-      let pendingCount = 0;
+    function renderTasks() {
+      const tasks = getTasks().sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filter = document.getElementById('filterStatus').value;
+
       let urgentCount = 0;
+      let pendingCount = 0;
       let doneCount = 0;
-      let urgentNames = [];
 
       tasks.forEach(t => {
-        const diff = new Date(t.deadline).getTime() - now;
-        if (t.done) {
-          doneCount++;
-        } else {
+        const info = getCountdownInfo(t.deadline, t.done);
+        if (t.done) doneCount++;
+        else {
           pendingCount++;
-          if (diff <= 86400000) {
-            urgentCount++;
-            urgentNames.push(`${t.title} (${t.subject})`);
+          if (info.urgent) urgentCount++;
+          const diffHrs = (new Date(t.deadline) - new Date()) / 3600000;
+          if (diffHrs > 0 && diffHrs <= 1 && !notifiedTasks.has(t.id) && Notification.permission === 'granted') {
+            new Notification('Pengingat TugasKu by Erick', { body: `Tugas "${t.title}" jatuh tempo kurang dari 1 jam lagi!` });
+            notifiedTasks.add(t.id);
           }
         }
       });
@@ -491,140 +373,87 @@
       document.getElementById('statUrgent').textContent = urgentCount;
       document.getElementById('statDone').textContent = doneCount;
 
-      const urgentBanner = document.getElementById('urgentBanner');
-      if (urgentNames.length > 0) {
-        urgentBanner.classList.remove('hidden');
-        document.getElementById('urgentBannerText').textContent = urgentNames.join(', ');
+      const banner = document.getElementById('urgentBanner');
+      if (urgentCount > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('urgentBannerText').textContent = `Perhatian: Ada ${urgentCount} tugas mendesak (<24 jam) yang perlu segera diselesaikan!`;
       } else {
-        urgentBanner.classList.add('hidden');
+        banner.classList.add('hidden');
       }
 
-      const filtered = tasks
-        .filter(t => {
-          const matchSearch = t.title.toLowerCase().includes(search) || t.subject.toLowerCase().includes(search);
-          if (!matchSearch) return false;
-          const diff = new Date(t.deadline).getTime() - now;
-          if (filter === 'pending') return !t.done;
-          if (filter === 'done') return t.done;
-          if (filter === 'urgent') return !t.done && diff <= 86400000;
-          return true;
-        })
-        .sort((a, b) => Number(a.done) - Number(b.done) || new Date(a.deadline) - new Date(b.deadline));
+      const filtered = tasks.filter(t => {
+        const matchText = t.title.toLowerCase().includes(query) || t.course.toLowerCase().includes(query);
+        const info = getCountdownInfo(t.deadline, t.done);
+        if (filter === 'pending') return matchText && !t.done;
+        if (filter === 'done') return matchText && t.done;
+        if (filter === 'urgent') return matchText && !t.done && info.urgent;
+        return matchText;
+      });
 
-      container.innerHTML = '';
+      const listEl = document.getElementById('taskList');
       if (filtered.length === 0) {
-        emptyState.classList.remove('hidden');
+        listEl.innerHTML = `<div class="text-center py-10 bg-white dark-card rounded-2xl border border-slate-200 text-sm text-slate-400">Belum ada tugas pada kategori ini.</div>`;
         return;
       }
-      emptyState.classList.add('hidden');
 
-      filtered.forEach(t => {
-        const deadlineDate = new Date(t.deadline);
-        const diff = deadlineDate.getTime() - now;
-        const isOverdue = !t.done && diff < 0;
-        const isUrgent = !t.done && diff >= 0 && diff <= 86400000;
+      const prioColors = {
+        Tinggi: 'bg-red-100 text-red-700',
+        Sedang: 'bg-amber-100 text-amber-700',
+        Rendah: 'bg-slate-100 text-slate-700'
+      };
 
-        let badgeClass = 'bg-slate-100 text-slate-600';
-        let statusText = formatCountdown(diff);
-        if (t.done) {
-          badgeClass = 'bg-emerald-50 text-emerald-600';
-          statusText = 'Selesai';
-        } else if (isOverdue) {
-          badgeClass = 'bg-rose-100 text-rose-700';
-          statusText = 'Terlewat Deadline!';
-        } else if (isUrgent) {
-          badgeClass = 'bg-amber-100 text-amber-700';
-        }
-
-        const priorityColor = t.priority === 'Tinggi' ? 'text-rose-500' : t.priority === 'Sedang' ? 'text-indigo-500' : 'text-slate-400';
-
-        const card = document.createElement('div');
-        card.className = `bg-white dark-card p-5 rounded-2xl border ${t.done ? 'border-slate-200 opacity-65' : isOverdue ? 'border-rose-300' : isUrgent ? 'border-amber-300' : 'border-slate-200'} shadow-xs flex flex-col justify-between`;
-        card.innerHTML = `
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-600">${escapeHtml(t.subject)}</span>
-              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${badgeClass}">${statusText}</span>
+      listEl.innerHTML = filtered.map(t => {
+        const info = getCountdownInfo(t.deadline, t.done);
+        const formattedDate = new Date(t.deadline).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+        return `
+          <div class="bg-white dark-card p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${t.done ? 'opacity-60' : ''}">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-800">${t.course}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${prioColors[t.priority]}">Prioritas ${t.priority}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${info.badge}">⏳ ${info.text}</span>
+              </div>
+              <h3 class="font-bold text-base ${t.done ? 'line-through' : ''}">${t.title}</h3>
+              <p class="text-xs text-slate-500 dark-muted">Deadline: ${formattedDate}</p>
+              ${t.notes ? `<p class="text-xs text-slate-600 dark-muted pt-1">📝 ${t.notes}</p>` : ''}
             </div>
-            <h3 class="font-bold text-base ${t.done ? 'line-through text-slate-400' : ''}">${escapeHtml(t.title)}</h3>
-            ${t.notes ? `<p class="text-xs text-slate-500 mt-1.5">${escapeHtml(t.notes)}</p>` : ''}
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <div class="text-slate-400">
-              <i class="fa-regular fa-clock mr-1"></i>${deadlineDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
-              <span class="ml-2 font-bold ${priorityColor}">• ${t.priority}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleTaskDone('${t.id}')" title="Tandai Selesai" class="w-8 h-8 rounded-lg ${t.done ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark-input text-slate-500 hover:bg-emerald-50 hover:text-emerald-600'} flex items-center justify-center transition">
-                <i class="fa-solid fa-check"></i>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" onclick="toggleDone('${t.id}')" title="Tandai Selesai" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${t.done ? 'bg-slate-200 text-slate-700' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+                ${t.done ? 'Batal' : '✓ Selesai'}
               </button>
-              <button type="button" onclick="openTaskModal('${t.id}')" title="Edit" class="w-8 h-8 rounded-lg bg-slate-100 dark-input text-slate-500 hover:text-indigo-600 flex items-center justify-center transition">
-                <i class="fa-solid fa-pen"></i>
-              </button>
-              <button type="button" onclick="deleteTask('${t.id}')" title="Hapus" class="w-8 h-8 rounded-lg bg-slate-100 dark-input text-slate-500 hover:text-rose-600 flex items-center justify-center transition">
-                <i class="fa-solid fa-trash"></i>
-              </button>
+              <button type="button" onclick="openTaskModal('${t.id}')" title="Edit" class="p-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs">✏️</button>
+              <button type="button" onclick="deleteTask('${t.id}')" title="Hapus" class="p-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 text-xs">🗑️</button>
             </div>
           </div>
         `;
-        container.appendChild(card);
-      });
-    }
-
-    function formatCountdown(ms) {
-      if (ms < 0) return 'Terlewat';
-      const mins = Math.floor(ms / 60000);
-      const hrs = Math.floor(mins / 60);
-      const days = Math.floor(hrs / 24);
-      if (days > 0) return `Sisa ${days} hari ${hrs % 24} jam`;
-      if (hrs > 0) return `Sisa ${hrs} jam ${mins % 60} mnt`;
-      return `Sisa ${mins} menit`;
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    // Notifikasi & Tema
-    function requestNotifPermission() {
-      if (!('Notification' in window)) {
-        alert('Browser ini tidak mendukung notifikasi pop-up.');
-        return;
-      }
-      Notification.requestPermission().then(perm => {
-        if (perm === 'granted') {
-          new Notification('Pengingat TugasKu Aktif!', { body: 'Kamu akan menerima pengingat saat tugas mendekati deadline.' });
-        } else {
-          alert('Izin notifikasi ditolak. Aktifkan izin notifikasi di pengaturan browser.');
-        }
-      });
-    }
-
-    function startReminderChecker() {
-      if (reminderInterval) clearInterval(reminderInterval);
-      reminderInterval = setInterval(() => {
-        renderTasks();
-        if ('Notification' in window && Notification.permission === 'granted') {
-          const now = Date.now();
-          let updated = false;
-          tasks.forEach(t => {
-            const diff = new Date(t.deadline).getTime() - now;
-            if (!t.done && !t.notified && diff > 0 && diff <= 3600000) {
-              new Notification(`Deadline 1 Jam Lagi: ${t.title}`, { body: `Mata kuliah: ${t.subject}` });
-              t.notified = true;
-              updated = true;
-            }
-          });
-          if (updated) localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
-        }
-      }, 30000);
+      }).join('');
     }
 
     function toggleDarkMode() {
-      const isDark = document.body.classList.toggle('dark-mode');
-      localStorage.setItem('tugasku_dark', isDark);
-      document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('tugasku_dark', document.body.classList.contains('dark-mode'));
+    }
+
+    function requestNotif() {
+      if (!('Notification' in window)) {
+        alert('Browser Anda tidak mendukung notifikasi.');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') alert('Notifikasi pengingat berhasil diaktifkan!');
+        else alert('Izin notifikasi ditolak di pengaturan browser.');
+      });
+    }
+
+    init();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/StudyMate/sw.js')
+          .then(() => console.log('TugasKu by Erick siap diinstal!'))
+          .catch((err) => console.log('Gagal daftar SW:', err));
+      });
     }
   </script>
 </body>
-</html>
+      </html>
