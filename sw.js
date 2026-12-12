@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tugasku-v6';
+const CACHE_NAME = 'tugasku-v7';
 const ASSETS = [
   '/StudyMate/',
   '/StudyMate/index.html',
