@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <style>
+    /* ===== VARIABEL & TEMA ===== */
     :root {
       --font-sans: 'Inter', system-ui, sans-serif;
       --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -17,6 +18,7 @@
       --radius-sm: 10px;
       --transition: 0.22s ease;
     }
+
     [data-theme="dark"] {
       --bg: #060918;
       --glass-bg: rgba(15, 23, 42, 0.34);
@@ -32,6 +34,7 @@
       --amber: #f59e0b;
       --danger: #ef4444;
     }
+
     [data-theme="light"] {
       --bg: #eef4ff;
       --glass-bg: rgba(255, 255, 255, 0.42);
@@ -47,6 +50,7 @@
       --amber: #d97706;
       --danger: #dc2626;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font-sans);
@@ -68,23 +72,23 @@
 
     .liquid-blob {
       position: absolute; border-radius: 50%;
-      filter: blur(85px); opacity: 0.78;
+      filter: blur(20px); opacity: 0.92;
       will-change: transform;
     }
-    .blob-1 { width: 52vw; height: 52vw; min-width: 300px; min-height: 300px; top: -14%; left: -12%; animation: liquidMove1 22s ease-in-out infinite alternate; }
-    .blob-2 { width: 48vw; height: 48vw; min-width: 280px; min-height: 280px; bottom: -16%; right: -10%; animation: liquidMove2 26s ease-in-out infinite alternate; }
-    .blob-3 { width: 44vw; height: 44vw; min-width: 260px; min-height: 260px; top: 32%; left: 38%; animation: liquidMove3 30s ease-in-out infinite alternate; }
-    .blob-4 { width: 38vw; height: 38vw; min-width: 240px; min-height: 240px; bottom: 20%; left: 10%; animation: liquidMove4 24s ease-in-out infinite alternate; }
+    .blob-1 { width: 52vw; height: 52vw; min-width: 300px; min-height: 300px; top: -14%; left: -12%; animation: liquidMove1 4s ease-in-out infinite alternate; }
+    .blob-2 { width: 48vw; height: 48vw; min-width: 280px; min-height: 280px; bottom: -16%; right: -10%; animation: liquidMove2 5s ease-in-out infinite alternate; }
+    .blob-3 { width: 44vw; height: 44vw; min-width: 260px; min-height: 260px; top: 32%; left: 38%; animation: liquidMove3 6s ease-in-out infinite alternate; }
+    .blob-4 { width: 38vw; height: 38vw; min-width: 240px; min-height: 240px; bottom: 20%; left: 10%; animation: liquidMove4 4.5s ease-in-out infinite alternate; }
 
     [data-theme="dark"] .blob-1 { background: radial-gradient(circle, #312e81 0%, #1e1b4b 70%); }
     [data-theme="dark"] .blob-2 { background: radial-gradient(circle, #1d4ed8 0%, #0f172a 70%); }
     [data-theme="dark"] .blob-3 { background: radial-gradient(circle, #6d28d9 0%, #3b0764 70%); }
-    [data-theme="dark"] .blob-4 { background: radial-gradient(circle, #be185d 0%, #4c1d95 75%); opacity: 0.48; }
+    [data-theme="dark"] .blob-4 { background: radial-gradient(circle, #be185d 0%, #4c1d95 75%); opacity: 0.58; }
 
     [data-theme="light"] .blob-1 { background: radial-gradient(circle, #93c5fd 0%, #dbeafe 70%); }
     [data-theme="light"] .blob-2 { background: radial-gradient(circle, #c4b5fd 0%, #ede9fe 70%); }
     [data-theme="light"] .blob-3 { background: radial-gradient(circle, #fbcfe8 0%, #fce7f3 70%); }
-    [data-theme="light"] .blob-4 { background: radial-gradient(circle, #fed7aa 0%, #fef3c7 75%); opacity: 0.72; }
+    [data-theme="light"] .blob-4 { background: radial-gradient(circle, #fed7aa 0%, #fef3c7 75%); opacity: 0.8; }
 
     @keyframes liquidMove1 {
       0% { transform: translate(0, 0) scale(1); }
@@ -371,7 +375,7 @@
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 
     .chat-messages { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; margin-bottom: 12px; }
-    .chat-bubble { max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; }
+    .chat-bubble { max-width: 85%; padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; white-space: pre-wrap; }
     .chat-bubble.bot { align-self: flex-start; }
     .chat-bubble.user { background: var(--primary); color: #fff; align-self: flex-end; }
     .chat-form { display: flex; gap: 8px; }
@@ -423,6 +427,7 @@
       text-shadow: 0 0 10px color-mix(in srgb, var(--tab-color, #2dd4bf) 50%, transparent);
     }
 
+    /* ===== RESPONSIVE ===== */
     .mobile-only { display: none; }
     .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.45); backdrop-filter: blur(4px); z-index: 35; }
     @media (min-width: 769px) { .glow-nav-wrap { left: 264px; } }
@@ -675,9 +680,9 @@
 
         <section id="view-assistant" class="view">
           <div class="card">
-            <div class="card-header"><h3>AI Study Assistant</h3><span class="badge warn">Backend Belum Terhubung</span></div>
+            <div class="card-header"><h3>AI Study Assistant</h3><span class="badge ok">Gemini AI Aktif</span></div>
             <div id="chat-messages" class="chat-messages">
-              <div class="chat-bubble bot">Halo! Antarmuka AI Study Assistant sudah siap. Setelah API AI backend (Supabase Edge Function) dihubungkan, asisten akan langsung menjawab dan merangkum materi kuliahmu di sini.</div>
+              <div class="chat-bubble bot">Halo! Saya AI Study Assistant TUGASKU 2.0. Tanyakan apa saja tentang tugas, materi kuliah, atau tips belajar!</div>
             </div>
             <form id="chat-form" class="chat-form">
               <input id="chat-input" type="text" placeholder="Tulis pertanyaan akademikmu..." required />
@@ -808,6 +813,9 @@
 
   <script>
     (() => {
+      // ===== KONFIGURASI AI WORKER =====
+      const AI_ENDPOINT = 'https://URL_WORKER_KAMU.workers.dev';
+
       // ===== OPENING SOUND (DROPLET POP + CHIME) =====
       function playOpeningSound() {
         try {
@@ -1065,7 +1073,41 @@
       document.getElementById('timer-pause').onclick = () => { clearInterval(tInt); tInt = null; };
       document.getElementById('timer-reset').onclick = () => { clearInterval(tInt); tInt = null; tSec = (tMode === 'focus' ? 25 : tMode === 'short' ? 5 : 15) * 60; updT(); };
 
-      document.getElementById('chat-form').onsubmit = (e) => { e.preventDefault(); const i = document.getElementById('chat-input'); const v = i.value.trim(); if (!v) return; const box = document.getElementById('chat-messages'); box.innerHTML += `<div class="chat-bubble user">${v}</div><div class="chat-bubble bot">Pesan diterima. API AI backend belum dihubungkan.</div>`; i.value = ''; box.scrollTop = box.scrollHeight; };
+      // ===== AI STUDY ASSISTANT (CLOUDFLARE WORKER -> GEMINI) =====
+      document.getElementById('chat-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const prompt = input.value.trim();
+        if (!prompt) return;
+
+        const box = document.getElementById('chat-messages');
+
+        const userDiv = document.createElement('div');
+        userDiv.className = 'chat-bubble user';
+        userDiv.textContent = prompt;
+        box.appendChild(userDiv);
+        input.value = '';
+
+        const botDiv = document.createElement('div');
+        botDiv.className = 'chat-bubble bot';
+        botDiv.textContent = 'Sedang berpikir...';
+        box.appendChild(botDiv);
+        box.scrollTop = box.scrollHeight;
+
+        try {
+          const res = await fetch(AI_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt })
+          });
+          const data = await res.json();
+          botDiv.textContent = data.reply || 'Tidak ada jawaban dari AI.';
+        } catch (err) {
+          botDiv.textContent = 'Gagal terhubung ke server AI. Pastikan AI_ENDPOINT sudah diisi URL Worker kamu.';
+        }
+        box.scrollTop = box.scrollHeight;
+      };
+
       document.getElementById('profile-form').onsubmit = (e) => { e.preventDefault(); state.profile = { name: document.getElementById('prof-name').value, email: document.getElementById('prof-email').value, nim: document.getElementById('prof-nim').value, semester: document.getElementById('prof-semester').value, univ: document.getElementById('prof-univ').value, faculty: document.getElementById('prof-faculty').value, major: document.getElementById('prof-major').value }; log('Update profil'); renderAll(); toast('Profil disimpan'); };
       document.getElementById('btn-export-data').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'tugasku-2-backup.json'; a.click(); };
       document.getElementById('btn-reset-data').onclick = () => { if (!confirm('Hapus semua data lokal?')) return; localStorage.removeItem(KEY); state = JSON.parse(JSON.stringify(defaults)); renderAll(); toast('Data direset'); };
