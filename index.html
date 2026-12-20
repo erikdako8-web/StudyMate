@@ -600,19 +600,35 @@
 
         <section id="view-calendar" class="view">
           <div class="card">
-            <div class="card-header">
+            <div class="card-header" style="flex-wrap:wrap;gap:10px">
               <div style="display:flex;align-items:center;gap:8px">
                 <button id="cal-prev" class="icon-btn">‹</button>
                 <h3 id="cal-month-label">Bulan Tahun</h3>
                 <button id="cal-next" class="icon-btn">›</button>
               </div>
-              <button id="btn-add-event" class="btn btn-primary">+ Agenda</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <select id="cal-source-select" class="select-auto" style="min-width:170px">
+                  <option value="siakad-ung">SIAKAD — UNG</option>
+                  <option value="siat">SIAT (Legacy)</option>
+                  <option value="umum">Umum / Nasional</option>
+                  <option value="pribadi">Agenda Pribadi Saja</option>
+                </select>
+                <button id="btn-add-event" class="btn btn-primary">+ Agenda</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:0.75rem" class="muted-text">
+              <span><span class="cal-dot" style="background:#38bdf8"></span> Kalender Akademik</span>
+              <span><span class="cal-dot" style="background:#a78bfa"></span> Agenda Pribadi</span>
+              <span><span class="cal-dot" style="background:#f59e0b"></span> Deadline Tugas</span>
             </div>
             <div class="calendar-weekdays"><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div></div>
             <div id="calendar-grid" class="calendar-grid"></div>
           </div>
           <div class="card" style="margin-top:14px">
-            <div class="card-header"><h3>Agenda Bulan Ini</h3></div>
+            <div class="card-header">
+              <h3>Agenda &amp; Tanggal Penting Bulan Ini</h3>
+              <span id="cal-source-badge" class="badge ok">SIAKAD — UNG</span>
+            </div>
             <div id="calendar-events-list" class="list-stack"></div>
           </div>
         </section>
@@ -816,6 +832,50 @@
       // ===== KONFIGURASI AI WORKER =====
       const AI_ENDPOINT = 'https://URL_WORKER_KAMU.workers.dev';
 
+      // ===== DATA KALENDER AKADEMIK (SIAKAD, SIAT, UMUM) =====
+      const ACADEMIC_CALENDARS = {
+        'siakad-ung': {
+          label: 'SIAKAD — UNG',
+          events: [
+            { date: '2026-08-03', title: 'Pengisian KRS Semester Ganjil (SIAKAD)', type: 'KRS' },
+            { date: '2026-08-17', title: 'HUT Kemerdekaan RI ke-81', type: 'Libur Nasional' },
+            { date: '2026-08-24', title: 'Awal Perkuliahan Semester Ganjil', type: 'Perkuliahan' },
+            { date: '2026-10-12', title: 'Ujian Tengah Semester (UTS) Ganjil', type: 'Ujian' },
+            { date: '2026-12-14', title: 'Ujian Akhir Semester (UAS) Ganjil', type: 'Ujian' },
+            { date: '2026-12-25', title: 'Hari Raya Natal', type: 'Libur Nasional' },
+            { date: '2026-12-28', title: 'Input Nilai & KHS di SIAKAD', type: 'Akademik' },
+            { date: '2027-01-01', title: 'Tahun Baru 2027', type: 'Libur Nasional' },
+            { date: '2027-01-18', title: 'Pembayaran UKT & KRS Semester Genap (SIAKAD)', type: 'KRS' },
+            { date: '2027-02-01', title: 'Awal Perkuliahan Semester Genap', type: 'Perkuliahan' }
+          ]
+        },
+        'siat': {
+          label: 'SIAT (Legacy)',
+          events: [
+            { date: '2026-08-03', title: 'Pengisian KRS Semester Ganjil (SIAT)', type: 'KRS' },
+            { date: '2026-08-24', title: 'Mulai Perkuliahan Semester Ganjil', type: 'Perkuliahan' },
+            { date: '2026-10-12', title: 'UTS Semester Ganjil', type: 'Ujian' },
+            { date: '2026-12-14', title: 'UAS Semester Ganjil', type: 'Ujian' },
+            { date: '2026-12-28', title: 'Finalisasi Nilai & KHS (SIAT)', type: 'Akademik' }
+          ]
+        },
+        'umum': {
+          label: 'Umum / Nasional',
+          events: [
+            { date: '2026-08-17', title: 'HUT Kemerdekaan RI', type: 'Libur Nasional' },
+            { date: '2026-10-28', title: 'Hari Sumpah Pemuda', type: 'Hari Nasional' },
+            { date: '2026-11-10', title: 'Hari Pahlawan', type: 'Hari Nasional' },
+            { date: '2026-12-22', title: 'Hari Ibu', type: 'Hari Nasional' },
+            { date: '2026-12-25', title: 'Hari Raya Natal', type: 'Libur Nasional' },
+            { date: '2027-01-01', title: 'Tahun Baru 2027', type: 'Libur Nasional' }
+          ]
+        },
+        'pribadi': {
+          label: 'Agenda Pribadi',
+          events: []
+        }
+      };
+
       // ===== OPENING SOUND (DROPLET POP + CHIME) =====
       function playOpeningSound() {
         try {
@@ -1017,19 +1077,50 @@
       }
       function renderCal() {
         const y = calDate.getFullYear(), m = calDate.getMonth();
+        const sourceKey = document.getElementById('cal-source-select')?.value || 'siakad-ung';
+        const sourceData = ACADEMIC_CALENDARS[sourceKey] || ACADEMIC_CALENDARS['siakad-ung'];
+
+        const badge = document.getElementById('cal-source-badge');
+        if (badge) badge.textContent = sourceData.label;
+
         document.getElementById('cal-month-label').textContent = calDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-        const fd = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), ts = new Date().toISOString().slice(0, 10);
-        let h = ''; for (let i = 0; i < fd; i++) h += '<div class="cal-day empty"></div>';
+        const fd = (new Date(y, m, 1).getDay() + 6) % 7;
+        const days = new Date(y, m + 1, 0).getDate();
+        const ts = new Date().toISOString().slice(0, 10);
+
+        const acadEvents = sourceData.events || [];
+
+        let h = '';
+        for (let i = 0; i < fd; i++) h += '<div class="cal-day empty"></div>';
         for (let d = 1; d <= days; d++) {
           const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const ht = state.tasks.some(t => t.deadline === ds), he = state.events.some(e => e.date === ds);
-          h += `<div class="cal-day ${ds === ts ? 'today' : ''}"><strong>${d}</strong><div>${ht ? '<span class="cal-dot" style="background:#f59e0b"></span>' : ''}${he ? '<span class="cal-dot"></span>' : ''}</div></div>`;
+          const hasAcad = acadEvents.some(e => e.date === ds);
+          const hasUser = state.events.some(e => e.date === ds);
+          const hasTask = state.tasks.some(t => t.deadline === ds);
+          h += `<div class="cal-day ${ds === ts ? 'today' : ''}">
+                  <strong>${d}</strong>
+                  <div>
+                    ${hasAcad ? '<span class="cal-dot" style="background:#38bdf8" title="Kalender Akademik"></span>' : ''}
+                    ${hasUser ? '<span class="cal-dot" style="background:#a78bfa" title="Agenda Pribadi"></span>' : ''}
+                    ${hasTask ? '<span class="cal-dot" style="background:#f59e0b" title="Deadline Tugas"></span>' : ''}
+                  </div>
+                </div>`;
         }
         document.getElementById('calendar-grid').innerHTML = h;
+
         const mk = `${y}-${String(m + 1).padStart(2, '0')}`;
-        const items = [...state.events.filter(e => e.date.startsWith(mk)).map(e => ({ title: e.title, date: e.date, type: e.type })), ...state.tasks.filter(t => t.deadline.startsWith(mk)).map(t => ({ title: 'Deadline: ' + t.name, date: t.deadline, type: 'Tugas' }))].sort((a, b) => a.date.localeCompare(b.date));
-        document.getElementById('calendar-events-list').innerHTML = items.map(i => `<div class="list-item"><div><strong>${i.title}</strong><div class="muted-text">${i.date}</div></div><span class="badge">${i.type}</span></div>`).join('') || '<p class="muted-text">Belum ada agenda.</p>';
+        const items = [
+          ...acadEvents.filter(e => e.date.startsWith(mk)).map(e => ({ title: e.title, date: e.date, type: e.type, color: '' })),
+          ...state.events.filter(e => e.date.startsWith(mk)).map(e => ({ title: e.title, date: e.date, type: e.type, color: 'ok' })),
+          ...state.tasks.filter(t => t.deadline.startsWith(mk)).map(t => ({ title: 'Deadline: ' + t.name, date: t.deadline, type: 'Tugas', color: 'warn' }))
+        ].sort((a, b) => a.date.localeCompare(b.date));
+
+        document.getElementById('calendar-events-list').innerHTML =
+          items.map(i => `<div class="list-item"><div><strong>${i.title}</strong><div class="muted-text">${i.date}</div></div><span class="badge ${i.color}">${i.type}</span></div>`).join('')
+          || '<p class="muted-text">Belum ada tanggal penting atau agenda di bulan ini.</p>';
       }
+
+      document.getElementById('cal-source-select')?.addEventListener('change', renderCal);
 
       window.__tog = (id) => { const t = state.tasks.find(x => x.id === id); if (t) { t.status = t.status === 'Selesai' ? 'Sedang dikerjakan' : 'Selesai'; log('Update status: ' + t.name); renderAll(); } };
       window.__delT = (id) => { state.tasks = state.tasks.filter(x => x.id !== id); log('Hapus tugas'); renderAll(); };
@@ -1179,6 +1270,7 @@
       });
 
       renderInfo('Semua');
+      renderCal();
       renderAll();
       setTimeout(() => moveLight(glowTabs[0]), 150);
       window.addEventListener('load', () => { icons(); moveLight(glowNav?.querySelector('.glow-tab.active') || glowTabs[0]); });
