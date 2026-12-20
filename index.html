@@ -492,7 +492,7 @@
         <button id="auth-submit" type="submit" class="btn btn-primary" style="width:100%;margin-top:4px">Masuk ke TUGASKU 2.0</button>
       </form>
       <button id="btn-guest" class="btn btn-ghost" style="width:100%;margin-top:10px">Masuk sebagai Tamu</button>
-      <p class="muted-text" style="text-align:center;margin-top:12px;font-size:0.75rem">Akun lokal tersimpan di perangkat ini hingga backend Supabase diaktifkan.</p>
+      <p class="muted-text" style="text-align:center;margin-top:12px;font-size:0.75rem">Akun lokal tersimpan di perangkat ini.</p>
     </div>
   </div>
 
@@ -643,7 +643,7 @@
 
         <section id="view-info" class="view">
           <div class="notice-banner">
-            <strong>Direktori Resmi Nasional:</strong> Sinkronisasi otomatis API/RSS (Kemdiktisaintek, KIP Kuliah, LPDP, Simbelmawa, BRIN, Bank Indonesia) siap dihubungkan ke Supabase Edge Functions.
+            <strong>Direktori Resmi Nasional:</strong> Akses cepat portal Kemdiktisaintek, KIP Kuliah, LPDP, Simbelmawa, BRIN, dan Bank Indonesia.
           </div>
           <div class="toolbar">
             <div class="tab-pills" id="info-tabs">
@@ -696,9 +696,9 @@
 
         <section id="view-assistant" class="view">
           <div class="card">
-            <div class="card-header"><h3>AI Study Assistant</h3><span class="badge ok">Gemini AI Aktif</span></div>
+            <div class="card-header"><h3>AI Study Assistant</h3><span class="badge ok">Asisten Aktif (Lokal)</span></div>
             <div id="chat-messages" class="chat-messages">
-              <div class="chat-bubble bot">Halo! Saya AI Study Assistant TUGASKU 2.0. Tanyakan apa saja tentang tugas, materi kuliah, atau tips belajar!</div>
+              <div class="chat-bubble bot">Halo! Saya AI Study Assistant TUGASKU 2.0. Coba tanyakan "tugas apa yang belum selesai?", "deadline terdekat", "rekap progres", "daftar mata kuliah", atau "tips fokus belajar"!</div>
             </div>
             <form id="chat-form" class="chat-form">
               <input id="chat-input" type="text" placeholder="Tulis pertanyaan akademikmu..." required />
@@ -829,9 +829,6 @@
 
   <script>
     (() => {
-      // ===== KONFIGURASI AI WORKER =====
-      const AI_ENDPOINT = 'https://URL_WORKER_KAMU.workers.dev';
-
       // ===== DATA KALENDER AKADEMIK (SIAKAD, SIAT, UMUM) =====
       const ACADEMIC_CALENDARS = {
         'siakad-ung': {
@@ -1008,7 +1005,7 @@
         { title: 'Simbelmawa', cat: 'Peluang Mahasiswa', org: 'Kemdiktisaintek RI', url: 'https://simbelmawa.kemdiktisaintek.go.id', desc: 'PKM dan kompetisi nasional mahasiswa.' },
         { title: 'BRIN — Talenta Riset', cat: 'Pelatihan & Sertifikasi', org: 'BRIN', url: 'https://www.brin.go.id', desc: 'Webinar ilmiah, riset, dan pelatihan.' },
         { title: 'Bank Indonesia', cat: 'Beasiswa', org: 'Bank Indonesia', url: 'https://www.bi.go.id', desc: 'Informasi resmi beasiswa Bank Indonesia.' },
-        { title: 'Seminar & Webinar Nasional', cat: 'Seminar & Webinar', org: 'Menunggu Feed API', url: 'https://www.brin.go.id', desc: 'Akan terisi otomatis setelah backend Supabase aktif.' }
+        { title: 'Seminar & Webinar Nasional', cat: 'Seminar & Webinar', org: 'Portal Resmi', url: 'https://www.brin.go.id', desc: 'Kumpulan webinar dan seminar akademik nasional.' }
       ];
 
       function applyTheme() {
@@ -1164,8 +1161,52 @@
       document.getElementById('timer-pause').onclick = () => { clearInterval(tInt); tInt = null; };
       document.getElementById('timer-reset').onclick = () => { clearInterval(tInt); tInt = null; tSec = (tMode === 'focus' ? 25 : tMode === 'short' ? 5 : 15) * 60; updT(); };
 
-      // ===== AI STUDY ASSISTANT (CLOUDFLARE WORKER -> GEMINI) =====
-      document.getElementById('chat-form').onsubmit = async (e) => {
+      // ===== AI STUDY ASSISTANT (LOKAL & BEBAS ERROR) =====
+      function getSmartReply(q) {
+        const text = q.toLowerCase();
+        const tasks = state.tasks || [];
+        const activeTasks = tasks.filter(t => t.status !== 'Selesai');
+        const doneTasks = tasks.filter(t => t.status === 'Selesai');
+        const courses = state.courses || [];
+        const certs = state.certificates || [];
+
+        if (text.includes('halo') || text.includes('hai') || text.includes('pagi') || text.includes('siang') || text.includes('malam')) {
+          return `Halo, ${(state.profile.name || 'Mahasiswa').split(' ')[0]}! Ada yang bisa saya bantu terkait tugas, deadline, atau jadwal kuliah hari ini?`;
+        }
+        if (text.includes('tugas') && (text.includes('belum') || text.includes('aktif') || text.includes('apa saja') || text.includes('daftar'))) {
+          if (!activeTasks.length) return 'Keren! Saat ini tidak ada tugas aktif yang belum selesai.';
+          const list = activeTasks.slice(0, 5).map((t, i) => `${i + 1}. ${t.name} (Deadline: ${t.deadline} • Prioritas: ${t.priority})`).join('\n');
+          return `Kamu punya ${activeTasks.length} tugas aktif:\n${list}`;
+        }
+        if (text.includes('deadline') || text.includes('terdekat') || text.includes('kumpul')) {
+          if (!activeTasks.length) return 'Belum ada deadline aktif saat ini.';
+          const sorted = [...activeTasks].sort((a, b) => a.deadline.localeCompare(b.deadline));
+          const next = sorted[0];
+          return `Deadline terdekat kamu adalah "${next.name}" (${next.course || 'Tanpa mata kuliah'}) pada tanggal ${next.deadline} dengan prioritas ${next.priority}.`;
+        }
+        if (text.includes('progres') || text.includes('rekap') || text.includes('ringkasan') || text.includes('status')) {
+          const pct = tasks.length ? Math.round((doneTasks.length / tasks.length) * 100) : 0;
+          return `Ringkasan Akademik Kamu:\n• Total tugas: ${tasks.length}\n• Selesai: ${doneTasks.length} (${pct}%)\n• Belum selesai: ${activeTasks.length}\n• Mata kuliah: ${courses.length}\n• Sertifikat tersimpan: ${certs.length}`;
+        }
+        if (text.includes('matkul') || text.includes('mata kuliah') || text.includes('jadwal') || text.includes('kuliah')) {
+          if (!courses.length) return 'Belum ada mata kuliah yang ditambahkan. Kamu bisa menambahkannya di menu Mata Kuliah.';
+          const list = courses.map((c, i) => `${i + 1}. ${c.name} — ${c.schedule || 'Jadwal belum diisi'} (${c.lecturer || 'Dosen -'})`).join('\n');
+          return `Daftar Mata Kuliah kamu:\n${list}`;
+        }
+        if (text.includes('sertifikat')) {
+          return `Saat ini kamu memiliki ${certs.length} sertifikat tersimpan di menu Sertifikat Saya.`;
+        }
+        if (text.includes('fokus') || text.includes('pomodoro') || text.includes('malas') || text.includes('tips')) {
+          return 'Tips belajar cepat:\n1. Pilih 1 tugas dengan deadline terdekat.\n2. Buka menu Mode Fokus (25 menit kerja, 5 menit istirahat).\n3. Matikan notifikasi HP selama 1 sesi.\n4. Lakukan bertahap, yang penting mulai dulu!';
+        }
+        if (text.includes('siakad') || text.includes('kalender') || text.includes('uas') || text.includes('uts')) {
+          return 'Kamu bisa mengecek jadwal penting (SIAKAD — UNG, SIAT, atau Libur Nasional) langsung di menu Kalender Akademik.';
+        }
+
+        return `Saya sudah mencatat pertanyaanmu: "${q}".\n\nSaat ini saya terhubung langsung ke data TUGASKU 2.0. Coba tanyakan:\n• "tugas apa yang belum selesai?"\n• "deadline terdekat"\n• "rekap progres"\n• "daftar mata kuliah"\n• "tips fokus belajar"`;
+      }
+
+      document.getElementById('chat-form').onsubmit = (e) => {
         e.preventDefault();
         const input = document.getElementById('chat-input');
         const prompt = input.value.trim();
@@ -1181,21 +1222,8 @@
 
         const botDiv = document.createElement('div');
         botDiv.className = 'chat-bubble bot';
-        botDiv.textContent = 'Sedang berpikir...';
+        botDiv.textContent = getSmartReply(prompt);
         box.appendChild(botDiv);
-        box.scrollTop = box.scrollHeight;
-
-        try {
-          const res = await fetch(AI_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt })
-          });
-          const data = await res.json();
-          botDiv.textContent = data.reply || 'Tidak ada jawaban dari AI.';
-        } catch (err) {
-          botDiv.textContent = 'Gagal terhubung ke server AI. Pastikan AI_ENDPOINT sudah diisi URL Worker kamu.';
-        }
         box.scrollTop = box.scrollHeight;
       };
 
