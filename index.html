@@ -1,1027 +1,495 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TugasKu by Erick — Workspace Tugas & Kalender Akademik</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1976D2">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="TugasKu by Erick">
-  <link rel="apple-touch-icon" href="https://img.icons8.com/fluency/512/graduation-cap.png">
-  <link rel="icon" type="image/png" href="https://img.icons8.com/fluency/512/graduation-cap.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-    body.dark-mode {
-      background-color: #0b1120 !important;
-      color: #f1f5f9 !important;
-    }
-    body.dark-mode #authScreen {
-      background: #0b1120 !important;
-    }
-    body.dark-mode .auth-card {
-      background-color: #131c31 !important;
-      border-color: #1e293b !important;
-      box-shadow: none !important;
-    }
-    body.dark-mode .surface-card {
-      background-color: #131c31 !important;
-      border-color: #1e293b !important;
-      color: #f1f5f9 !important;
-    }
-    body.dark-mode .surface-subtle {
-      background-color: #0f172a !important;
-      border-color: #1e293b !important;
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode .surface-input {
-      background-color: #0f172a !important;
-      border-color: #334155 !important;
-      color: #f8fafc !important;
-    }
-    body.dark-mode .text-muted {
-      color: #94a3b8 !important;
-    }
-    body.dark-mode .brand-title {
-      color: #f8fafc !important;
-    }
-    body.dark-mode .glass-nav {
-      background-color: rgba(11, 17, 32, 0.92) !important;
-      border-color: #1e293b !important;
-    }
-    body.dark-mode .btn-logout {
-      background-color: rgba(225, 29, 72, 0.15) !important;
-      border-color: rgba(225, 29, 72, 0.35) !important;
-      color: #fda4af !important;
-    }
-    body.dark-mode .btn-icon-top {
-      color: #e2e8f0 !important;
-    }
-    body.dark-mode .progress-track {
-      background-color: #1e293b !important;
-    }
-    .glass-nav {
-      background-color: rgba(248, 250, 252, 0.88);
-      backdrop-filter: blur(12px);
-    }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-toast { animation: slideUp 0.25s ease-out forwards; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TUGASKU 2.0 — Your Academic Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- HALAMAN AUTENTIKASI (LOGIN & REGISTER) -->
-  <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 via-blue-50/50 to-slate-100">
-    <div class="auth-card bg-white w-full max-w-md rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 p-7 sm:p-9">
-      <div class="text-center mb-7">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl shadow-lg shadow-blue-600/20 mb-4 overflow-hidden ring-4 ring-blue-500/20">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
-            <rect width="512" height="512" fill="#1976D2"/>
-            <polygon points="84,210 256,136 428,210 428,370 512,454 512,512 290,512 150,372 150,248" fill="#115293"/>
-            <path d="M256 136 L84 210 L256 284 L394 224.6 V326 H384 V372 H424 V326 H414 V216 L428 210 Z M150 258 V332 C150 365 198 392 256 392 C314 392 362 365 362 332 V258 L256 304 Z" fill="#FFFFFF"/>
-          </svg>
-        </div>
-        <h1 class="brand-title text-2xl font-extrabold tracking-tight text-slate-900">TugasKu <span class="text-blue-500">by Erick</span></h1>
-        <p class="text-xs sm:text-sm text-slate-500 text-muted mt-1.5">Sistem Manajemen Tugas & Kalender Akademik Kampus</p>
+<body>
+  <!-- Cinematic Opening Animation -->
+  <div id="splash-screen" class="splash-screen" aria-hidden="true">
+    <div class="splash-glow splash-glow-1"></div>
+    <div class="splash-glow splash-glow-2"></div>
+    <div class="splash-grid"></div>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <svg viewBox="0 0 80 80" width="76" height="76" fill="none">
+          <path d="M40 12L72 28L40 44L8 28L40 12Z" stroke="url(#grad1)" stroke-width="4" stroke-linejoin="round" class="logo-path"/>
+          <path d="M20 35V53C20 53 28 62 40 62C52 62 60 53 60 53V35" stroke="url(#grad2)" stroke-width="4" stroke-linecap="round" class="logo-path"/>
+          <path d="M72 28V48" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" class="logo-path"/>
+          <defs>
+            <linearGradient id="grad1" x1="8" y1="12" x2="72" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/>
+              <stop offset="0.5" stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#2dd4bf"/>
+            </linearGradient>
+            <linearGradient id="grad2" x1="20" y1="35" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/>
+              <stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
-
-      <div class="grid grid-cols-2 surface-subtle bg-slate-100 p-1 rounded-xl mb-6">
-        <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 text-xs sm:text-sm font-bold rounded-lg bg-white text-blue-700 shadow-xs transition">Masuk Akun</button>
-        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition">Daftar Baru</button>
-      </div>
-
-      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">Alamat Email</label>
-          <input type="email" id="loginEmail" required placeholder="mahasiswa@kampus.ac.id" class="surface-input w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">Kata Sandi</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••" class="surface-input w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition">Masuk ke Workspace</button>
-      </form>
-
-      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4 hidden">
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">Nama Lengkap</label>
-          <input type="text" id="regName" required placeholder="Contoh: Erick Dako" class="surface-input w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">Alamat Email</label>
-          <input type="email" id="regEmail" required placeholder="mahasiswa@kampus.ac.id" class="surface-input w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1.5">Kata Sandi (Min. 6 Karakter)</label>
-          <input type="password" id="regPassword" minlength="6" required placeholder="Buat kata sandi" class="surface-input w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition">
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition">Buat Akun & Masuk</button>
-      </form>
-
-      <div class="relative my-6">
-        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200 dark:border-slate-700"></div></div>
-        <div class="relative flex justify-center text-xs"><span class="px-3 auth-card bg-white text-slate-400">atau akses instan</span></div>
-      </div>
-
-      <button type="button" onclick="loginAsGuest()" class="w-full py-2.5 rounded-xl surface-subtle bg-slate-100 hover:bg-slate-200/80 text-slate-700 font-semibold text-xs sm:text-sm transition">
-        Masuk Cepat Tanpa Akun (Mode Tamu)
-      </button>
+      <h1 class="splash-title">TUGASKU</h1>
+      <p class="splash-tagline">Your Academic Companion</p>
+      <div class="splash-loader"><span></span></div>
     </div>
   </div>
 
-  <!-- HALAMAN UTAMA WORKSPACE -->
-  <div id="appScreen" class="hidden min-h-screen pb-12">
-    <!-- STICKY TOPBAR -->
-    <header class="sticky top-0 z-30 glass-nav border-b border-slate-200/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl shadow-sm overflow-hidden flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
-              <rect width="512" height="512" fill="#1976D2"/>
-              <polygon points="84,210 256,136 428,210 428,370 512,454 512,512 290,512 150,372 150,248" fill="#115293"/>
-              <path d="M256 136 L84 210 L256 284 L394 224.6 V326 H384 V372 H424 V326 H414 V216 L428 210 Z M150 258 V332 C150 365 198 392 256 392 C314 392 362 365 362 332 V258 L256 304 Z" fill="#FFFFFF"/>
-            </svg>
-          </div>
+  <!-- App Shell -->
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i data-lucide="graduation-cap"></i></div>
+        <div>
+          <div class="brand-name">TUGASKU <span class="badge-ver">2.0</span></div>
+          <div class="brand-sub">Your Academic Companion</div>
+        </div>
+        <button id="close-sidebar" class="icon-btn mobile-only" aria-label="Tutup Menu"><i data-lucide="x"></i></button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="tasks"><i data-lucide="check-square"></i><span>Tugas Saya</span><span id="nav-task-count" class="nav-pill">0</span></button>
+        <button class="nav-item" data-view="calendar"><i data-lucide="calendar-days"></i><span>Kalender Akademik</span></button>
+        <button class="nav-item" data-view="courses"><i data-lucide="book-open"></i><span>Mata Kuliah</span></button>
+        <button class="nav-item" data-view="info"><i data-lucide="newspaper"></i><span>Informasi Mahasiswa</span></button>
+        <button class="nav-item" data-view="certificates"><i data-lucide="award"></i><span>Sertifikat Saya</span></button>
+        <button class="nav-item" data-view="focus"><i data-lucide="timer"></i><span>Mode Fokus</span></button>
+        <button class="nav-item" data-view="assistant"><i data-lucide="sparkles"></i><span>AI Study Assistant</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-view="settings"><i data-lucide="settings"></i><span>Profil &amp; Pengaturan</span></button>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar" class="icon-btn mobile-only" aria-label="Buka Menu"><i data-lucide="menu"></i></button>
           <div>
-            <div class="flex items-center gap-2">
-              <h1 class="brand-title text-base sm:text-lg font-extrabold tracking-tight leading-none text-slate-900">TugasKu <span class="text-blue-500">by Erick</span></h1>
-              <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-blue-500/15 text-blue-500">Pro</span>
-            </div>
-            <p id="userGreeting" class="text-xs text-slate-500 text-muted mt-0.5">Selamat datang kembali</p>
+            <h2 id="page-title" class="page-title">Dashboard</h2>
+            <p id="page-subtitle" class="page-subtitle">Ringkasan aktivitas akademik hari ini</p>
           </div>
         </div>
-
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="requestNotif()" title="Notifikasi Pengingat" class="btn-icon-top w-9 h-9 rounded-xl surface-card border border-slate-200 flex items-center justify-center text-slate-600 hover:border-blue-400 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-          </button>
-          <button type="button" onclick="toggleDarkMode()" title="Ganti Tema Gelap/Terang" class="btn-icon-top w-9 h-9 rounded-xl surface-card border border-slate-200 flex items-center justify-center text-slate-600 hover:border-blue-400 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          </button>
-          <button type="button" onclick="logout()" class="btn-logout px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200/80 text-xs font-bold hover:bg-rose-100 transition">
-            Keluar
+        <div class="topbar-right">
+          <button id="sound-toggle-btn" class="icon-btn" title="Aktifkan/Matikan Suara"><i data-lucide="volume-2"></i></button>
+          <button id="theme-toggle-btn" class="icon-btn" title="Ganti Tema"><i data-lucide="sun"></i></button>
+          <button class="profile-chip" data-view="settings">
+            <span id="topbar-avatar" class="avatar">E</span>
+            <span id="topbar-name" class="profile-name">Erikh</span>
           </button>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
-      <!-- NAVIGASI TAB UTAMA -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div class="inline-flex bg-slate-200/75 surface-card p-1 rounded-2xl border border-slate-200/80 self-start">
-          <button type="button" id="navTabTasks" onclick="switchMainTab('tasks')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-blue-600 text-white shadow-sm transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span>Daftar Tugas</span>
-          </button>
-          <button type="button" id="navTabCalendar" onclick="switchMainTab('calendar')" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-xl text-slate-600 text-muted transition flex items-center gap-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span>Kalender Akademik</span>
-            <span id="calUpdateDot" class="hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          </button>
-        </div>
-
-        <button type="button" onclick="openTaskModal()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          <span>Buat Tugas Baru</span>
-        </button>
-      </div>
-
-      <!-- SECTION 1: DAFTAR TUGAS -->
-      <div id="sectionTasks" class="space-y-5">
-        <!-- BANNER AGENDA AKADEMIK TERDEKAT -->
-        <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-4 sm:p-5 rounded-2xl shadow-md shadow-blue-600/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-start sm:items-center gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0 text-lg">🎓</div>
+      <!-- Views Container -->
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section id="view-dashboard" class="view active">
+          <div class="hero-card">
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <p class="text-[11px] uppercase tracking-wider font-bold text-blue-100">Agenda Akademik Terdekat</p>
-                <span id="bannerCampusBadge" class="px-2 py-0.5 rounded bg-white/20 text-[10px] font-bold">UNG (Negeri)</span>
+              <p id="greeting-text" class="hero-greet">Selamat malam,</p>
+              <h3 id="hero-name" class="hero-name">Erikh Kurniawan Dako</h3>
+              <p id="hero-meta" class="hero-meta">S1 Manajemen Pendidikan • Universitas Negeri Gorontalo</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="tasks"><i data-lucide="plus"></i>Tambah Tugas</button>
+              <button class="btn btn-ghost" data-goto="focus"><i data-lucide="play"></i>Mulai Fokus</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon indigo"><i data-lucide="list-todo"></i></div>
+              <div><div id="stat-total" class="stat-value">0</div><div class="stat-label">Total Tugas</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon turquoise"><i data-lucide="check-circle-2"></i></div>
+              <div><div id="stat-done" class="stat-value">0</div><div class="stat-label">Selesai</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon amber"><i data-lucide="clock"></i></div>
+              <div><div id="stat-upcoming" class="stat-value">0</div><div class="stat-label">Mendekati Deadline</div></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon violet"><i data-lucide="award"></i></div>
+              <div><div id="stat-certs" class="stat-value">0</div><div class="stat-label">Sertifikat</div></div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3><i data-lucide="trending-up"></i>Progres Penyelesaian Tugas</h3>
+                <span id="completion-pct" class="badge">0%</span>
               </div>
-              <p id="nextAcademicText" class="text-sm sm:text-base font-bold mt-0.5">Memuat kalender akademik...</p>
-            </div>
-          </div>
-          <button type="button" onclick="switchMainTab('calendar')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition self-start sm:self-center flex-shrink-0">
-            Pilih Kampus / Kalender &rarr;
-          </button>
-        </div>
-
-        <!-- PERINGATAN TUGAS MENDESAK -->
-        <div id="urgentBanner" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-400/50 text-amber-800 dark:text-amber-200 flex items-center gap-3">
-          <span class="w-8 h-8 rounded-lg bg-amber-400/20 flex items-center justify-center flex-shrink-0">⚠️</span>
-          <p id="urgentBannerText" class="text-xs sm:text-sm font-semibold"></p>
-        </div>
-
-        <!-- KARTU STATISTIK & PROGRESS BAR -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div class="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold text-slate-500 text-muted">Total Tugas</p>
-              <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-500 flex items-center justify-center text-xs font-bold">📁</span>
-            </div>
-            <p id="statTotal" class="text-2xl sm:text-3xl font-extrabold mt-2">0</p>
-          </div>
-          <div class="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold text-slate-500 text-muted">Dalam Proses</p>
-              <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center text-xs font-bold">⏳</span>
-            </div>
-            <p id="statPending" class="text-2xl sm:text-3xl font-extrabold text-amber-500 mt-2">0</p>
-          </div>
-          <div class="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold text-slate-500 text-muted">Mendesak (&lt;24j)</p>
-              <span class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center text-xs font-bold">🔥</span>
-            </div>
-            <p id="statUrgent" class="text-2xl sm:text-3xl font-extrabold text-rose-500 mt-2">0</p>
-          </div>
-          <div class="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-semibold text-slate-500 text-muted">Tingkat Selesai</p>
-              <span id="statPercentLabel" class="text-xs font-extrabold text-emerald-500">0%</span>
-            </div>
-            <p id="statDone" class="text-2xl sm:text-3xl font-extrabold text-emerald-500 mt-2">0</p>
-            <div class="progress-track w-full h-1.5 bg-slate-100 rounded-full mt-2.5 overflow-hidden">
-              <div id="progressBarFill" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FILTER & PENCARIAN -->
-        <div class="surface-card bg-white p-3 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row gap-2.5">
-          <div class="relative flex-1">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input type="text" id="searchInput" oninput="renderTasks()" placeholder="Cari tugas, mata kuliah, atau catatan..." class="w-full pl-10 pr-4 py-2 rounded-xl surface-input bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-blue-600 transition">
-          </div>
-          <select id="filterStatus" onchange="renderTasks()" class="px-3.5 py-2 rounded-xl surface-input bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold focus:outline-none focus:border-blue-600">
-            <option value="all">Semua Tugas</option>
-            <option value="pending">Belum Selesai</option>
-            <option value="urgent">Mendesak (&lt;24 Jam)</option>
-            <option value="done">Sudah Selesai</option>
-          </select>
-        </div>
-
-        <!-- LIST TUGAS -->
-        <div id="taskList" class="space-y-3"></div>
-      </div>
-
-      <!-- SECTION 2: KALENDER AKADEMIK MULTI-KAMPUS -->
-      <div id="sectionCalendar" class="hidden space-y-5">
-        <div class="surface-card bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-base sm:text-lg font-extrabold">Kalender Akademik Perguruan Tinggi</h2>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">Auto-Sync</span>
+              <div class="progress-wrap">
+                <div class="progress-bar"><div id="progress-fill" class="progress-fill" style="width:0%"></div></div>
+                <p id="progress-caption" class="muted-text">Belum ada tugas. Mulai tambahkan tugas pertamamu.</p>
               </div>
-              <p id="calSyncStatus" class="text-xs text-slate-500 text-muted mt-1">Pilih kampus negeri atau swasta di bawah ini</p>
             </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="syncAcademicCalendar(true)" class="px-3.5 py-2 rounded-xl bg-blue-500/15 text-blue-500 border border-blue-500/30 text-xs font-bold hover:bg-blue-500/25 transition flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                <span>Sinkronkan</span>
-              </button>
-              <button type="button" onclick="openCalSourceModal()" class="px-3.5 py-2 rounded-xl surface-subtle bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200/80 transition">
-                ⚙️ Link Kustom
-              </button>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i data-lucide="alarm-clock"></i>Deadline Terdekat</h3>
+                <button class="link-btn" data-goto="tasks">Lihat semua</button>
+              </div>
+              <div id="dashboard-deadlines" class="list-stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i data-lucide="book-open"></i>Mata Kuliah Terdaftar</h3>
+                <button class="link-btn" data-goto="courses">Kelola</button>
+              </div>
+              <div id="dashboard-courses" class="list-stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3><i data-lucide="activity"></i>Aktivitas Terakhir</h3>
+              </div>
+              <div id="dashboard-activity" class="list-stack"></div>
             </div>
           </div>
+        </section>
 
-          <!-- PEMILIH KAMPUS NEGERI & SWASTA -->
-          <div class="p-3.5 rounded-2xl bg-blue-500/10 surface-subtle border border-blue-500/30">
-            <label for="campusSelector" class="block text-xs font-extrabold text-blue-600 dark:text-blue-400 mb-1.5">
-              🏛️ Pilih Perguruan Tinggi (Negeri / Swasta):
-            </label>
-            <select id="campusSelector" onchange="changeCampusPreset(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white surface-input border border-blue-400/50 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-600/20">
-              <optgroup label="Perguruan Tinggi Negeri (PTN)">
-                <option value="ung">Universitas Negeri Gorontalo (UNG) — Negeri</option>
-                <option value="ptn_umum">PTN Standar Nasional (UNHAS / UNM / UGM / UI) — Negeri</option>
-              </optgroup>
-              <optgroup label="Perguruan Tinggi Swasta (PTS)">
-                <option value="umgo">Universitas Muhammadiyah Gorontalo (UMGO) — Swasta</option>
-                <option value="unisan">Universitas Ichsan Gorontalo (UNISAN) — Swasta</option>
-                <option value="pts_umum">PTS Standar Nasional (Kampus Swasta Umum)</option>
-              </optgroup>
-              <optgroup label="Kalender Khusus / Kelas">
-                <option value="custom_csv">Kalender Kustom Google Sheets (Link Kelas)</option>
-              </optgroup>
+        <!-- 2. TUGAS SAYA -->
+        <section id="view-tasks" class="view">
+          <div class="toolbar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input id="task-search" type="text" placeholder="Cari tugas, mata kuliah, atau dosen..." />
+            </div>
+            <select id="task-filter-status" class="select-input">
+              <option value="all">Semua Status</option>
+              <option value="Belum dikerjakan">Belum dikerjakan</option>
+              <option value="Sedang dikerjakan">Sedang dikerjakan</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Terlambat">Terlambat</option>
             </select>
+            <button id="btn-open-task-modal" class="btn btn-primary"><i data-lucide="plus"></i>Tugas Baru</button>
           </div>
+          <div id="tasks-container" class="cards-grid"></div>
+        </section>
 
-          <!-- FILTER KATEGORI KALENDER -->
-          <div class="flex flex-wrap gap-2 pt-1">
-            <button type="button" onclick="setCalFilter('ALL')" id="calCatALL" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Semua Agenda</button>
-            <button type="button" onclick="setCalFilter('Ujian')" id="calCatUjian" class="px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle bg-slate-100 text-slate-600">Ujian</button>
-            <button type="button" onclick="setCalFilter('Akademik')" id="calCatAkademik" class="px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle bg-slate-100 text-slate-600">Akademik</button>
-            <button type="button" onclick="setCalFilter('Libur')" id="calCatLibur" class="px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle bg-slate-100 text-slate-600">Hari Libur</button>
+        <!-- 3. KALENDER AKADEMIK -->
+        <section id="view-calendar" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div class="cal-controls">
+                <button id="cal-prev" class="icon-btn"><i data-lucide="chevron-left"></i></button>
+                <h3 id="cal-month-label">Bulan Tahun</h3>
+                <button id="cal-next" class="icon-btn"><i data-lucide="chevron-right"></i></button>
+              </div>
+              <button id="btn-add-event" class="btn btn-primary"><i data-lucide="plus"></i>Agenda</button>
+            </div>
+            <div class="calendar-weekdays">
+              <div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div><div>Min</div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
           </div>
-        </div>
+          <div class="card mt-16">
+            <div class="card-header"><h3><i data-lucide="calendar-check"></i>Agenda Bulan Ini</h3></div>
+            <div id="calendar-events-list" class="list-stack"></div>
+          </div>
+        </section>
 
-        <div id="academicList" class="space-y-3"></div>
-      </div>
-    </main>
+        <!-- 4. MATA KULIAH -->
+        <section id="view-courses" class="view">
+          <div class="toolbar">
+            <p class="muted-text">Kelola jadwal, dosen pengampu, dan deskripsi mata kuliah.</p>
+            <button id="btn-open-course-modal" class="btn btn-primary"><i data-lucide="plus"></i>Tambah Mata Kuliah</button>
+          </div>
+          <div id="courses-container" class="cards-grid"></div>
+        </section>
+
+        <!-- 5. INFORMASI MAHASISWA NASIONAL -->
+        <section id="view-info" class="view">
+          <div class="notice-banner">
+            <i data-lucide="info"></i>
+            <div>
+              <strong>Mode Frontend Statis:</strong> Sumber resmi nasional (Kemdiktisaintek, KIP Kuliah, LPDP, Simbelmawa, MagangHub, BRIN, Bank Indonesia) disiapkan melalui konektor Supabase Edge Functions. Data otomatis akan tampil setelah backend dihubungkan. Di bawah ini adalah portal resmi yang terverifikasi.
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="tab-pills" id="info-tabs">
+              <button class="pill active" data-cat="Semua">Semua</button>
+              <button class="pill" data-cat="Seminar & Webinar">Seminar &amp; Webinar</button>
+              <button class="pill" data-cat="Beasiswa">Beasiswa</button>
+              <button class="pill" data-cat="Informasi Akademik">Akademik</button>
+              <button class="pill" data-cat="Pelatihan & Sertifikasi">Pelatihan</button>
+              <button class="pill" data-cat="Organisasi & Kegiatan">Organisasi</button>
+              <button class="pill" data-cat="Peluang Mahasiswa">Peluang</button>
+            </div>
+          </div>
+          <div id="info-container" class="cards-grid"></div>
+        </section>
+
+        <!-- 6. SERTIFIKAT SAYA -->
+        <section id="view-certificates" class="view">
+          <div class="toolbar">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input id="cert-search" type="text" placeholder="Cari sertifikat atau penyelenggara..." />
+            </div>
+            <select id="cert-filter-cat" class="select-input">
+              <option value="all">Semua Kategori</option>
+              <option>Seminar &amp; Webinar</option>
+              <option>Pelatihan</option>
+              <option>Organisasi</option>
+              <option>Kepanitiaan</option>
+              <option>Kompetisi</option>
+              <option>Akademik</option>
+              <option>Magang</option>
+              <option>Lainnya</option>
+            </select>
+            <button id="btn-open-cert-modal" class="btn btn-primary"><i data-lucide="upload"></i>Tambah Sertifikat</button>
+          </div>
+          <div class="notice-banner subtle">
+            <i data-lucide="scan-text"></i>
+            <div><strong>AI OCR Reader:</strong> Saat backend Supabase &amp; AI OCR aktif, sistem akan membaca nama, nomor, dan tanggal otomatis. Untuk saat ini file disimpan secara aman di perangkatmu (metadata &amp; pratinjau lokal).</div>
+          </div>
+          <div id="certs-container" class="cards-grid"></div>
+        </section>
+
+        <!-- 7. MODE FOKUS -->
+        <section id="view-focus" class="view">
+          <div class="focus-layout">
+            <div class="card focus-card">
+              <div class="tab-pills center">
+                <button class="pill active" data-mode="focus">Fokus</button>
+                <button class="pill" data-mode="short">Istirahat Pendek</button>
+                <button class="pill" data-mode="long">Istirahat Panjang</button>
+              </div>
+              <div class="timer-display" id="timer-display">25:00</div>
+              <div class="timer-controls">
+                <button id="timer-start" class="btn btn-primary"><i data-lucide="play"></i>Mulai</button>
+                <button id="timer-pause" class="btn btn-ghost"><i data-lucide="pause"></i>Jeda</button>
+                <button id="timer-reset" class="btn btn-ghost"><i data-lucide="rotate-ccw"></i>Reset</button>
+              </div>
+              <div class="focus-settings-row">
+                <label>Fokus (menit)<input id="set-focus-min" type="number" min="1" max="120" value="25" /></label>
+                <label>Istirahat (menit)<input id="set-short-min" type="number" min="1" max="60" value="5" /></label>
+                <label>Target Harian<input id="set-daily-target" type="number" min="1" max="20" value="4" /></label>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3><i data-lucide="history"></i>Statistik &amp; Riwayat Fokus</h3></div>
+              <div class="focus-kpi">
+                <div><span id="focus-sessions-today">0</span><small>Sesi Hari Ini</small></div>
+                <div><span id="focus-minutes-today">0</span><small>Menit Fokus</small></div>
+              </div>
+              <div id="focus-history" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. AI STUDY ASSISTANT -->
+        <section id="view-assistant" class="view">
+          <div class="card chat-card">
+            <div class="card-header">
+              <div>
+                <h3><i data-lucide="sparkles"></i>AI Study Assistant</h3>
+                <p class="muted-text">Bantu pahami materi, buat ringkasan, latihan soal, dan kerangka makalah.</p>
+              </div>
+              <span class="badge warn">Backend AI Belum Terhubung</span>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+              <div class="chat-bubble bot">
+                Halo! Saya asisten belajar Tugasku 2.0. Saat API AI backend (Supabase Edge Function) sudah dihubungkan, saya bisa langsung menjawab dan merangkum materi kuliahmu secara otomatis. Sementara itu, kamu bisa mencoba prompt cepat di bawah.
+              </div>
+            </div>
+            <div class="quick-prompts">
+              <button class="chip" data-prompt="Buatkan kerangka makalah tentang Manajemen Kurikulum">Kerangka Makalah</button>
+              <button class="chip" data-prompt="Buatkan jadwal belajar efektif untuk persiapan UAS">Jadwal Belajar UAS</button>
+              <button class="chip" data-prompt="Berikan tips mencatat materi kuliah yang mudah diingat">Tips Mencatat</button>
+            </div>
+            <form id="chat-form" class="chat-form">
+              <input id="chat-input" type="text" placeholder="Tulis pertanyaan akademikmu..." required />
+              <button type="submit" class="btn btn-primary"><i data-lucide="send"></i>Kirim</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 9. PROFIL & PENGATURAN -->
+        <section id="view-settings" class="view">
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header"><h3><i data-lucide="user"></i>Profil Mahasiswa</h3></div>
+              <form id="profile-form" class="form-stack">
+                <label>Nama Lengkap<input id="prof-name" type="text" required /></label>
+                <label>Email<input id="prof-email" type="email" placeholder="nama@ung.ac.id" /></label>
+                <div class="grid-2">
+                  <label>NIM<input id="prof-nim" type="text" /></label>
+                  <label>Semester<input id="prof-semester" type="text" /></label>
+                </div>
+                <label>Universitas<input id="prof-univ" type="text" /></label>
+                <div class="grid-2">
+                  <label>Fakultas<input id="prof-faculty" type="text" /></label>
+                  <label>Program Studi<input id="prof-major" type="text" /></label>
+                </div>
+                <button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Simpan Profil</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><h3><i data-lucide="sliders"></i>Preferensi Aplikasi</h3></div>
+              <div class="form-stack">
+                <div class="setting-row">
+                  <div><strong>Tema Tampilan</strong><small>Pilih Light Mode atau Dark Mode</small></div>
+                  <select id="setting-theme" class="select-input">
+                    <option value="dark">Dark Mode (Navy)</option>
+                    <option value="light">Light Mode (Putih)</option>
+                  </select>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Suara &amp; Cinematic Audio</strong><small>Efek suara saat intro &amp; selesai fokus</small></div>
+                  <input id="setting-sound" type="checkbox" class="toggle" />
+                </div>
+                <div class="setting-row">
+                  <div><strong>Status Backend Supabase</strong><small>Autentikasi, Cloud DB, Storage &amp; AI</small></div>
+                  <span class="badge warn">Lokal (Belum dikonfigurasi)</span>
+                </div>
+                <hr class="divider" />
+                <button id="btn-export-data" class="btn btn-ghost"><i data-lucide="download"></i>Backup Data (JSON)</button>
+                <button id="btn-reset-data" class="btn btn-danger"><i data-lucide="trash-2"></i>Hapus Semua Data Lokal</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT TUGAS -->
-  <div id="taskModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-    <div class="surface-card bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7">
-      <div class="flex items-center justify-between mb-5">
-        <h2 id="modalTitle" class="text-lg font-extrabold">Buat Tugas Baru</h2>
-        <button type="button" onclick="closeTaskModal()" class="w-8 h-8 rounded-full surface-subtle bg-slate-100 text-slate-500 flex items-center justify-center text-lg">&times;</button>
+  <!-- Modal Tugas -->
+  <div id="modal-task" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-task-title">Tambah Tugas Baru</h3>
+        <button class="icon-btn" data-close="modal-task"><i data-lucide="x"></i></button>
       </div>
-      <form onsubmit="saveTask(event)" class="space-y-4">
-        <input type="hidden" id="editTaskId">
-        <div>
-          <label class="block text-xs font-bold mb-1.5">Judul Tugas</label>
-          <input type="text" id="taskTitle" required placeholder="Contoh: Proposal Penelitian Kuantitatif" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 surface-input text-sm focus:outline-none focus:border-blue-600">
+      <form id="task-form" class="form-stack">
+        <input type="hidden" id="task-id" />
+        <label>Nama Tugas<input id="task-name" type="text" required /></label>
+        <label>Deskripsi<textarea id="task-desc" rows="2"></textarea></label>
+        <div class="grid-2">
+          <label>Mata Kuliah<input id="task-course" type="text" list="course-datalist" placeholder="Contoh: Manajemen Kurikulum" /></label>
+          <label>Dosen Pengampu<input id="task-lecturer" type="text" /></label>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold mb-1.5">Mata Kuliah</label>
-            <input type="text" id="taskCourse" required placeholder="Contoh: Manajemen" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 surface-input text-sm focus:outline-none focus:border-blue-600">
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1.5">Prioritas</label>
-            <select id="taskPriority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 surface-input text-sm focus:outline-none focus:border-blue-600">
+        <div class="grid-2">
+          <label>Deadline<input id="task-deadline" type="date" required /></label>
+          <label>Prioritas
+            <select id="task-priority">
               <option value="Tinggi">Tinggi</option>
               <option value="Sedang" selected>Sedang</option>
               <option value="Rendah">Rendah</option>
             </select>
-          </div>
+          </label>
         </div>
-        <div>
-          <label class="block text-xs font-bold mb-1.5">Batas Waktu (Deadline)</label>
-          <input type="datetime-local" id="taskDeadline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 surface-input text-sm focus:outline-none focus:border-blue-600">
-        </div>
-        <div>
-          <label class="block text-xs font-bold mb-1.5">Catatan / Tautan Pengumpulan</label>
-          <textarea id="taskNotes" rows="2" placeholder="Link Google Classroom, format file, atau catatan tambahan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 surface-input text-sm focus:outline-none focus:border-blue-600"></textarea>
-        </div>
-        <div class="flex justify-end gap-2.5 pt-2">
-          <button type="button" onclick="closeTaskModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold">Batal</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-blue-600/20">Simpan Tugas</button>
-        </div>
+        <label>Status
+          <select id="task-status">
+            <option value="Belum dikerjakan">Belum dikerjakan</option>
+            <option value="Sedang dikerjakan">Sedang dikerjakan</option>
+            <option value="Selesai">Selesai</option>
+            <option value="Terlambat">Terlambat</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Simpan Tugas</button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL SUMBER KALENDER AKADEMIK -->
-  <div id="calSourceModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-    <div class="surface-card bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-7">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold">Tautan Kalender Kustom (Google Sheets)</h2>
-        <button type="button" onclick="closeCalSourceModal()" class="w-8 h-8 rounded-full surface-subtle bg-slate-100 text-slate-500 flex items-center justify-center text-lg">&times;</button>
+  <!-- Modal Mata Kuliah -->
+  <div id="modal-course" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Tambah Mata Kuliah</h3>
+        <button class="icon-btn" data-close="modal-course"><i data-lucide="x"></i></button>
       </div>
-      <p class="text-xs text-slate-500 text-muted leading-relaxed mb-4">
-        Gunakan fitur ini jika jurusan/kelas Anda memiliki jadwal revisi khusus di <strong>Google Sheets (Publikasikan ke Web &rarr; CSV)</strong> dengan kolom: <code>Tanggal (YYYY-MM-DD), Kegiatan, Kategori</code>.
-      </p>
-      <form onsubmit="saveCalSource(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold mb-1.5">URL Google Sheets CSV Publik</label>
-          <input type="url" id="calCsvUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 surface-input text-xs focus:outline-none focus:border-blue-600">
-        </div>
-        <div class="flex justify-between items-center pt-2">
-          <button type="button" onclick="resetCalSource()" class="text-xs font-semibold text-rose-500 hover:underline">Kembali ke UNG</button>
-          <div class="flex gap-2">
-            <button type="button" onclick="closeCalSourceModal()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 text-xs font-bold">Batal</button>
-            <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700">Simpan & Sinkronkan</button>
-          </div>
-        </div>
+      <form id="course-form" class="form-stack">
+        <label>Nama Mata Kuliah<input id="course-name" type="text" required /></label>
+        <label>Dosen Pengampu<input id="course-lecturer" type="text" /></label>
+        <label>Jadwal (Hari &amp; Jam)<input id="course-schedule" type="text" placeholder="Senin, 08:00 - 09:40" /></label>
+        <label>Deskripsi / Catatan<textarea id="course-desc" rows="2"></textarea></label>
+        <button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Simpan Mata Kuliah</button>
       </form>
     </div>
   </div>
 
-  <script>
-    let currentUser = null;
-    let notifiedTasks = new Set();
-    let calCategoryFilter = 'ALL';
+  <!-- Modal Sertifikat -->
+  <div id="modal-cert" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Tambah Sertifikat</h3>
+        <button class="icon-btn" data-close="modal-cert"><i data-lucide="x"></i></button>
+      </div>
+      <form id="cert-form" class="form-stack">
+        <label>Nama Kegiatan / Sertifikat<input id="cert-title" type="text" required /></label>
+        <label>Penyelenggara<input id="cert-org" type="text" required /></label>
+        <div class="grid-2">
+          <label>Tanggal<input id="cert-date" type="date" required /></label>
+          <label>Kategori
+            <select id="cert-cat">
+              <option>Seminar &amp; Webinar</option>
+              <option>Pelatihan</option>
+              <option>Organisasi</option>
+              <option>Kepanitiaan</option>
+              <option>Kompetisi</option>
+              <option>Akademik</option>
+              <option>Magang</option>
+              <option>Lainnya</option>
+            </select>
+          </label>
+        </div>
+        <label>Nomor Sertifikat (opsional)<input id="cert-no" type="text" /></label>
+        <label>File Sertifikat (PDF/JPG/PNG — pratinjau lokal)<input id="cert-file" type="file" accept=".pdf,.jpg,.jpeg,.png" /></label>
+        <button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Simpan Sertifikat</button>
+      </form>
+    </div>
+  </div>
 
-    const CAMPUS_CALENDARS = {
-      ung: {
-        label: 'UNG (Negeri)',
-        fullName: 'Universitas Negeri Gorontalo (PTN)',
-        events: [
-          { date: '2026-12-14', title: 'Batas Akhir Kuliah & Pemasukan Nilai Tugas SIAT UNG', category: 'Akademik' },
-          { date: '2026-12-21', title: 'Minggu Tenang Persiapan UAS Semester Ganjil UNG', category: 'Akademik' },
-          { date: '2026-12-25', title: 'Libur Nasional Hari Raya Natal', category: 'Libur' },
-          { date: '2027-01-01', title: 'Libur Tahun Baru Masehi', category: 'Libur' },
-          { date: '2027-01-04', title: 'Pelaksanaan Ujian Akhir Semester (UAS) Ganjil UNG', category: 'Ujian' },
-          { date: '2027-01-18', title: 'Batas Akhir Penginputan Nilai Dosen di SIAT UNG', category: 'Akademik' },
-          { date: '2027-01-25', title: 'Penerbitan Kartu Hasil Studi (KHS) & Pembayaran UKT', category: 'Akademik' },
-          { date: '2027-02-02', title: 'Pengisian & Konsultasi KRS Online Semester Genap UNG', category: 'Akademik' },
-          { date: '2027-02-15', title: 'Hari Pertama Kuliah Semester Genap 2026/2027 UNG', category: 'Akademik' }
-        ]
-      },
-      ptn_umum: {
-        label: 'PTN Nasional',
-        fullName: 'PTN Standar Nasional (Negeri)',
-        events: [
-          { date: '2026-12-18', title: 'Akhir Perkuliahan Semester Gasal PTN', category: 'Akademik' },
-          { date: '2026-12-25', title: 'Libur Nasional Hari Raya Natal', category: 'Libur' },
-          { date: '2027-01-01', title: 'Libur Tahun Baru Masehi', category: 'Libur' },
-          { date: '2027-01-05', title: 'Ujian Akhir Semester (UAS) Gasal PTN', category: 'Ujian' },
-          { date: '2027-01-20', title: 'Pengumuman Nilai Akhir & Masa Sanggah Nilai', category: 'Akademik' },
-          { date: '2027-02-03', title: 'Registrasi Administrasi & Pengisian KRS Genap', category: 'Akademik' },
-          { date: '2027-02-17', title: 'Awal Perkuliahan Semester Genap PTN', category: 'Akademik' }
-        ]
-      },
-      umgo: {
-        label: 'UMGO (Swasta)',
-        fullName: 'Universitas Muhammadiyah Gorontalo (PTS)',
-        events: [
-          { date: '2026-12-19', title: 'Batas Akhir Perkuliahan & Ujian Al-Islam Kemuhammadiyahan (AIK)', category: 'Akademik' },
-          { date: '2026-12-25', title: 'Libur Nasional Hari Raya Natal', category: 'Libur' },
-          { date: '2027-01-01', title: 'Libur Tahun Baru Masehi', category: 'Libur' },
-          { date: '2027-01-06', title: 'Pelaksanaan Ujian Akhir Semester (UAS) Ganjil UMGO', category: 'Ujian' },
-          { date: '2027-01-22', title: 'Penginputan Nilai & Penerbitan KHS SIAKAD UMGO', category: 'Akademik' },
-          { date: '2027-02-04', title: 'Pembayaran SPP & Perwalian KRS Semester Genap UMGO', category: 'Akademik' },
-          { date: '2027-02-18', title: 'Mulai Perkuliahan Semester Genap UMGO', category: 'Akademik' }
-        ]
-      },
-      unisan: {
-        label: 'UNISAN (Swasta)',
-        fullName: 'Universitas Ichsan Gorontalo (PTS)',
-        events: [
-          { date: '2026-12-20', title: 'Minggu Tenang & Verifikasi Kartu Ujian UAS UNISAN', category: 'Akademik' },
-          { date: '2026-12-25', title: 'Libur Nasional Hari Raya Natal', category: 'Libur' },
-          { date: '2027-01-01', title: 'Libur Tahun Baru Masehi', category: 'Libur' },
-          { date: '2027-01-07', title: 'Ujian Akhir Semester (UAS) Ganjil UNISAN', category: 'Ujian' },
-          { date: '2027-01-24', title: 'Yudisium Nilai Semester Ganjil & Cetak KHS', category: 'Akademik' },
-          { date: '2027-02-08', title: 'Pengisian KRS Online & Pembayaran BPP Semester Genap', category: 'Akademik' },
-          { date: '2027-02-22', title: 'Awal Perkuliahan Aktif Semester Genap UNISAN', category: 'Akademik' }
-        ]
-      },
-      pts_umum: {
-        label: 'PTS Nasional',
-        fullName: 'PTS Standar Nasional (Swasta)',
-        events: [
-          { date: '2026-12-22', title: 'Minggu Tenang & Penyelesaian Tugas Akhir Mata Kuliah', category: 'Akademik' },
-          { date: '2026-12-25', title: 'Libur Nasional Hari Raya Natal', category: 'Libur' },
-          { date: '2027-01-01', title: 'Libur Tahun Baru Masehi', category: 'Libur' },
-          { date: '2027-01-11', title: 'Pelaksanaan Ujian Akhir Semester (UAS) PTS', category: 'Ujian' },
-          { date: '2027-01-27', title: 'Pengumuman KHS & Evaluasi Studi Mahasiswa', category: 'Akademik' },
-          { date: '2027-02-10', title: 'Herregistrasi & Pengisian KRS Semester Genap', category: 'Akademik' },
-          { date: '2027-02-24', title: 'Hari Pertama Kuliah Semester Genap PTS', category: 'Akademik' }
-        ]
-      }
-    };
+  <!-- Modal Agenda Kalender -->
+  <div id="modal-event" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Tambah Agenda</h3>
+        <button class="icon-btn" data-close="modal-event"><i data-lucide="x"></i></button>
+      </div>
+      <form id="event-form" class="form-stack">
+        <label>Judul Agenda<input id="event-title" type="text" required /></label>
+        <div class="grid-2">
+          <label>Tanggal<input id="event-date" type="date" required /></label>
+          <label>Jenis
+            <select id="event-type">
+              <option>Perkuliahan</option>
+              <option>Ujian</option>
+              <option>Seminar</option>
+              <option>Webinar</option>
+              <option>Organisasi</option>
+              <option>Lainnya</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary"><i data-lucide="save"></i>Simpan Agenda</button>
+      </form>
+    </div>
+  </div>
 
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-slate-800 text-white border border-slate-700'
-      };
-      const toast = document.createElement('div');
-      toast.className = `animate-toast px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold flex items-center justify-between gap-2 pointer-events-auto ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
-    }
+  <datalist id="course-datalist"></datalist>
+  <div id="toast-container" class="toast-container"></div>
 
-    function init() {
-      if (localStorage.getItem('tugasku_dark') === 'true') {
-        document.body.classList.add('dark-mode');
-      }
-      const savedCampus = localStorage.getItem('tugasku_selected_campus') || 'ung';
-      const selector = document.getElementById('campusSelector');
-      if (selector) selector.value = savedCampus;
-
-      const savedSession = localStorage.getItem('tugasku_session');
-      if (savedSession) {
-        currentUser = JSON.parse(savedSession);
-        showApp();
-      }
-      setInterval(() => {
-        if (currentUser) renderTasks();
-      }, 30000);
-    }
-
-    function switchMainTab(tab) {
-      const isTasks = tab === 'tasks';
-      document.getElementById('sectionTasks').classList.toggle('hidden', !isTasks);
-      document.getElementById('sectionCalendar').classList.toggle('hidden', isTasks);
-      document.getElementById('navTabTasks').className = isTasks
-        ? 'px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-blue-600 text-white shadow-sm transition flex items-center gap-2'
-        : 'px-4 py-2 text-xs sm:text-sm font-bold rounded-xl text-slate-600 text-muted transition flex items-center gap-2';
-      document.getElementById('navTabCalendar').className = !isTasks
-        ? 'px-4 py-2 text-xs sm:text-sm font-bold rounded-xl bg-blue-600 text-white shadow-sm transition flex items-center gap-2'
-        : 'px-4 py-2 text-xs sm:text-sm font-bold rounded-xl text-slate-600 text-muted transition flex items-center gap-2';
-      if (!isTasks) {
-        document.getElementById('calUpdateDot').classList.add('hidden');
-        renderAcademicCalendar();
-      }
-    }
-
-    function switchAuthTab(tab) {
-      const isLogin = tab === 'login';
-      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
-      document.getElementById('tabLogin').className = isLogin
-        ? 'py-2 text-xs sm:text-sm font-bold rounded-lg bg-blue-600 text-white shadow-xs transition'
-        : 'py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-500 transition';
-      document.getElementById('tabRegister').className = !isLogin
-        ? 'py-2 text-xs sm:text-sm font-bold rounded-lg bg-blue-600 text-white shadow-xs transition'
-        : 'py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-500 transition';
-    }
-
-    function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const password = document.getElementById('regPassword').value;
-      const users = JSON.parse(localStorage.getItem('tugasku_users') || '{}');
-      if (users[email]) {
-        showToast('Email sudah terdaftar, silakan masuk.', 'error');
-        switchAuthTab('login');
-        return;
-      }
-      users[email] = { name, email, password };
-      localStorage.setItem('tugasku_users', JSON.stringify(users));
-      currentUser = { name, email };
-      localStorage.setItem('tugasku_session', JSON.stringify(currentUser));
-      showApp();
-      showToast(`Selamat datang, ${name}!`, 'success');
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
-      const users = JSON.parse(localStorage.getItem('tugasku_users') || '{}');
-      if (!users[email] || users[email].password !== password) {
-        showToast('Email atau kata sandi tidak sesuai.', 'error');
-        return;
-      }
-      currentUser = { name: users[email].name, email };
-      localStorage.setItem('tugasku_session', JSON.stringify(currentUser));
-      showApp();
-      showToast(`Berhasil masuk sebagai ${currentUser.name}`, 'success');
-    }
-
-    function loginAsGuest() {
-      currentUser = { name: 'Mahasiswa (Tamu)', email: 'guest_local' };
-      localStorage.setItem('tugasku_session', JSON.stringify(currentUser));
-      showApp();
-      showToast('Masuk dalam Mode Tamu', 'info');
-    }
-
-    function logout() {
-      localStorage.removeItem('tugasku_session');
-      currentUser = null;
-      document.getElementById('appScreen').classList.add('hidden');
-      document.getElementById('authScreen').classList.remove('hidden');
-      showToast('Anda telah keluar dari akun.', 'info');
-    }
-
-    function showApp() {
-      document.getElementById('authScreen').classList.add('hidden');
-      document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('userGreeting').textContent = `Halo, ${currentUser.name}`;
-      renderTasks();
-      syncAcademicCalendar(false);
-    }
-
-    // --- LOGIKA KALENDER AKADEMIK MULTI-KAMPUS ---
-    function changeCampusPreset(campusKey) {
-      localStorage.setItem('tugasku_selected_campus', campusKey);
-      if (campusKey === 'custom_csv') {
-        const savedUrl = localStorage.getItem('tugasku_academic_csv_url');
-        if (!savedUrl) {
-          openCalSourceModal();
-          return;
-        }
-      }
-      syncAcademicCalendar(false);
-      const info = CAMPUS_CALENDARS[campusKey];
-      showToast(info ? `Kalender beralih ke ${info.fullName}` : 'Beralih ke Kalender Kustom', 'success');
-    }
-
-    function getAcademicEvents() {
-      const campusKey = localStorage.getItem('tugasku_selected_campus') || 'ung';
-      if (campusKey === 'custom_csv') {
-        const cached = localStorage.getItem('tugasku_academic_events_custom');
-        return cached ? JSON.parse(cached) : CAMPUS_CALENDARS.ung.events;
-      }
-      return (CAMPUS_CALENDARS[campusKey] || CAMPUS_CALENDARS.ung).events;
-    }
-
-    function parseCsvToEvents(csvText) {
-      const lines = csvText.trim().split(/\r?\n/);
-      const events = [];
-      for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
-        if (cols.length >= 2 && cols[0] && cols[1]) {
-          events.push({
-            date: cols[0],
-            title: cols[1],
-            category: cols[2] || 'Akademik'
-          });
-        }
-      }
-      return events;
-    }
-
-    async function syncAcademicCalendar(isManual = false) {
-      const campusKey = localStorage.getItem('tugasku_selected_campus') || 'ung';
-      const csvUrl = localStorage.getItem('tugasku_academic_csv_url');
-      const statusEl = document.getElementById('calSyncStatus');
-      const badgeEl = document.getElementById('bannerCampusBadge');
-
-      if (campusKey !== 'custom_csv') {
-        const campusData = CAMPUS_CALENDARS[campusKey] || CAMPUS_CALENDARS.ung;
-        badgeEl.textContent = campusData.label;
-        statusEl.textContent = `Aktif: ${campusData.fullName}`;
-        renderAcademicCalendar();
-        if (isManual) showToast(`Jadwal ${campusData.label} sudah paling baru.`, 'success');
-        return;
-      }
-
-      badgeEl.textContent = 'Kalender Kelas';
-      if (!csvUrl) {
-        statusEl.textContent = 'Belum ada tautan Google Sheets CSV yang dipasang';
-        renderAcademicCalendar();
-        return;
-      }
-
-      try {
-        statusEl.textContent = 'Menyinkronkan jadwal terbaru dari Google Sheets...';
-        const res = await fetch(`${csvUrl}${csvUrl.includes('?') ? '&' : '?'}t=${Date.now()}`);
-        if (!res.ok) throw new Error('Gagal memuat');
-        const text = await res.text();
-        const freshEvents = parseCsvToEvents(text);
-
-        if (freshEvents.length > 0) {
-          const oldJson = localStorage.getItem('tugasku_academic_events_custom');
-          const newJson = JSON.stringify(freshEvents);
-          if (oldJson && oldJson !== newJson) {
-            document.getElementById('calUpdateDot').classList.remove('hidden');
-            showToast('Kalender akademik kelas baru saja diperbarui!', 'success');
-          } else if (isManual) {
-            showToast('Jadwal akademik kustom sudah sinkron.', 'success');
-          }
-          localStorage.setItem('tugasku_academic_events_custom', newJson);
-          const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-          statusEl.textContent = `Tersinkronisasi otomatis pukul ${nowTime}`;
-          renderAcademicCalendar();
-        }
-      } catch (err) {
-        statusEl.textContent = 'Mode offline: menampilkan jadwal tersimpan terakhir';
-        renderAcademicCalendar();
-        if (isManual) showToast('Offline: menggunakan jadwal tersimpan.', 'info');
-      }
-    }
-
-    function setCalFilter(cat) {
-      calCategoryFilter = cat;
-      ['ALL', 'Ujian', 'Akademik', 'Libur'].forEach(c => {
-        const btn = document.getElementById(`calCat${c}`);
-        if (btn) {
-          btn.className = c === cat
-            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition'
-            : 'px-3 py-1.5 rounded-lg text-xs font-semibold surface-subtle bg-slate-100 text-slate-600 transition';
-        }
-      });
-      renderAcademicCalendar();
-    }
-
-    function renderAcademicCalendar() {
-      const allEvents = [...getAcademicEvents()].sort((a, b) => new Date(a.date) - new Date(b.date));
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      const upcoming = allEvents.find(ev => new Date(ev.date) >= today);
-      const nextBannerText = document.getElementById('nextAcademicText');
-      if (upcoming) {
-        const diffDays = Math.ceil((new Date(upcoming.date) - today) / 86400000);
-        const dayLabel = diffDays === 0 ? 'Hari ini' : `${diffDays} hari lagi`;
-        nextBannerText.textContent = `${upcoming.title} • ${dayLabel}`;
-      } else {
-        nextBannerText.textContent = 'Seluruh agenda semester ini telah selesai.';
-      }
-
-      const filtered = allEvents.filter(ev => calCategoryFilter === 'ALL' || ev.category === calCategoryFilter);
-      const catBadge = {
-        Ujian: 'bg-rose-500/15 text-rose-500',
-        Libur: 'bg-emerald-500/15 text-emerald-500',
-        Akademik: 'bg-blue-500/15 text-blue-500'
-      };
-
-      const monthsShort = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
-      const listEl = document.getElementById('academicList');
-
-      listEl.innerHTML = filtered.map(ev => {
-        const evDate = new Date(ev.date);
-        const isPast = evDate < today;
-        const diffDays = Math.ceil((evDate - today) / 86400000);
-        const dayNum = String(evDate.getDate()).padStart(2, '0');
-        const monthStr = monthsShort[evDate.getMonth()];
-        const fullDate = evDate.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric' });
-        const countdownLabel = isPast ? 'Selesai' : (diffDays === 0 ? 'Hari Ini' : `${diffDays} hari lagi`);
-
-        return `
-          <div class="surface-card bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between gap-4 ${isPast ? 'opacity-55' : ''}">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl ${isPast ? 'surface-subtle bg-slate-100 text-slate-500' : 'bg-blue-500/15 text-blue-500 border border-blue-500/30'} flex flex-col items-center justify-center flex-shrink-0">
-                <span class="text-lg font-extrabold leading-none">${dayNum}</span>
-                <span class="text-[10px] font-bold tracking-wider mt-1">${monthStr}</span>
-              </div>
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${catBadge[ev.category] || catBadge.Akademik}">${ev.category}</span>
-                  <span class="text-xs font-bold ${isPast ? 'text-slate-400' : 'text-blue-500'}">${countdownLabel}</span>
-                </div>
-                <h3 class="font-bold text-sm sm:text-base leading-snug">${ev.title}</h3>
-                <p class="text-xs text-slate-400">${fullDate}</p>
-              </div>
-            </div>
-            ${!isPast ? `<button type="button" onclick="createTaskFromAcademic('${ev.title.replace(/'/g, "\\'")}', '${ev.date}')" class="px-3.5 py-2 rounded-xl surface-subtle bg-slate-100 hover:bg-blue-600 hover:text-white text-slate-700 text-xs font-bold transition flex-shrink-0">+ Pengingat</button>` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function createTaskFromAcademic(title, dateStr) {
-      switchMainTab('tasks');
-      openTaskModal();
-      document.getElementById('taskTitle').value = `Persiapan: ${title}`;
-      document.getElementById('taskCourse').value = 'Kalender Akademik';
-      document.getElementById('taskPriority').value = 'Tinggi';
-      document.getElementById('taskDeadline').value = `${dateStr}T08:00`;
-    }
-
-    function openCalSourceModal() {
-      document.getElementById('calCsvUrlInput').value = localStorage.getItem('tugasku_academic_csv_url') || '';
-      document.getElementById('calSourceModal').classList.remove('hidden');
-    }
-
-    function closeCalSourceModal() {
-      document.getElementById('calSourceModal').classList.add('hidden');
-    }
-
-    function saveCalSource(e) {
-      e.preventDefault();
-      const url = document.getElementById('calCsvUrlInput').value.trim();
-      if (url) {
-        localStorage.setItem('tugasku_academic_csv_url', url);
-        localStorage.setItem('tugasku_selected_campus', 'custom_csv');
-        document.getElementById('campusSelector').value = 'custom_csv';
-      }
-      closeCalSourceModal();
-      syncAcademicCalendar(true);
-    }
-
-    function resetCalSource() {
-      localStorage.removeItem('tugasku_academic_csv_url');
-      localStorage.setItem('tugasku_selected_campus', 'ung');
-      document.getElementById('campusSelector').value = 'ung';
-      closeCalSourceModal();
-      syncAcademicCalendar(true);
-    }
-
-    // --- MANAJEMEN TUGAS ---
-    function getStorageKey() {
-      return `tugasku_tasks_${currentUser.email}`;
-    }
-
-    function getTasks() {
-      return JSON.parse(localStorage.getItem(getStorageKey()) || '[]');
-    }
-
-    function setTasks(tasks) {
-      localStorage.setItem(getStorageKey(), JSON.stringify(tasks));
-    }
-
-    function openTaskModal(taskId = null) {
-      document.getElementById('taskModal').classList.remove('hidden');
-      if (taskId) {
-        const task = getTasks().find(t => t.id === taskId);
-        document.getElementById('modalTitle').textContent = 'Edit Detail Tugas';
-        document.getElementById('editTaskId').value = task.id;
-        document.getElementById('taskTitle').value = task.title;
-        document.getElementById('taskCourse').value = task.course;
-        document.getElementById('taskPriority').value = task.priority;
-        document.getElementById('taskDeadline').value = task.deadline;
-        document.getElementById('taskNotes').value = task.notes || '';
-      } else {
-        document.getElementById('modalTitle').textContent = 'Buat Tugas Baru';
-        document.getElementById('editTaskId').value = '';
-        document.getElementById('taskTitle').value = '';
-        document.getElementById('taskCourse').value = '';
-        document.getElementById('taskPriority').value = 'Sedang';
-        document.getElementById('taskDeadline').value = '';
-        document.getElementById('taskNotes').value = '';
-      }
-    }
-
-    function closeTaskModal() {
-      document.getElementById('taskModal').classList.add('hidden');
-    }
-
-    function saveTask(e) {
-      e.preventDefault();
-      const tasks = getTasks();
-      const editId = document.getElementById('editTaskId').value;
-      const data = {
-        id: editId || Date.now().toString(),
-        title: document.getElementById('taskTitle').value.trim(),
-        course: document.getElementById('taskCourse').value.trim(),
-        priority: document.getElementById('taskPriority').value,
-        deadline: document.getElementById('taskDeadline').value,
-        notes: document.getElementById('taskNotes').value.trim(),
-        done: editId ? (tasks.find(t => t.id === editId)?.done || false) : false
-      };
-      if (editId) {
-        const idx = tasks.findIndex(t => t.id === editId);
-        tasks[idx] = data;
-        showToast('Perubahan tugas disimpan.', 'success');
-      } else {
-        tasks.push(data);
-        showToast('Tugas baru berhasil ditambahkan.', 'success');
-      }
-      setTasks(tasks);
-      closeTaskModal();
-      renderTasks();
-    }
-
-    function toggleDone(id) {
-      const tasks = getTasks().map(t => {
-        if (t.id === id) {
-          const nextState = !t.done;
-          showToast(nextState ? 'Tugas ditandai selesai!' : 'Status tugas dikembalikan.', nextState ? 'success' : 'info');
-          return { ...t, done: nextState };
-        }
-        return t;
-      });
-      setTasks(tasks);
-      renderTasks();
-    }
-
-    function deleteTask(id) {
-      const tasks = getTasks().filter(t => t.id !== id);
-      setTasks(tasks);
-      renderTasks();
-      showToast('Tugas dihapus.', 'info');
-    }
-
-    function getCountdownInfo(deadlineStr, isDone) {
-      if (isDone) return { text: 'Selesai', badge: 'bg-emerald-500/15 text-emerald-500', border: 'border-l-emerald-500', urgent: false };
-      const diff = new Date(deadlineStr) - new Date();
-      if (diff <= 0) return { text: 'Terlewat Deadline', badge: 'bg-rose-500/15 text-rose-500', border: 'border-l-rose-600', urgent: true };
-      const mins = Math.floor(diff / 60000);
-      const hrs = Math.floor(mins / 60);
-      const days = Math.floor(hrs / 24);
-      const isUrgent = hrs < 24;
-      if (days > 0) return { text: `${days} hari ${hrs % 24} jam lagi`, badge: 'bg-blue-500/15 text-blue-500', border: 'border-l-blue-600', urgent: false };
-      if (hrs > 0) return { text: `${hrs} jam ${mins % 60} menit lagi`, badge: 'bg-amber-500/15 text-amber-500', border: 'border-l-amber-500', urgent: isUrgent };
-      return { text: `${mins} menit lagi`, badge: 'bg-rose-500/15 text-rose-500', border: 'border-l-rose-600', urgent: true };
-    }
-
-    function renderTasks() {
-      const tasks = getTasks().sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
-      const query = document.getElementById('searchInput').value.toLowerCase();
-      const filter = document.getElementById('filterStatus').value;
-
-      let urgentCount = 0;
-      let pendingCount = 0;
-      let doneCount = 0;
-
-      tasks.forEach(t => {
-        const info = getCountdownInfo(t.deadline, t.done);
-        if (t.done) doneCount++;
-        else {
-          pendingCount++;
-          if (info.urgent) urgentCount++;
-          const diffHrs = (new Date(t.deadline) - new Date()) / 3600000;
-          if (diffHrs > 0 && diffHrs <= 1 && !notifiedTasks.has(t.id) && Notification.permission === 'granted') {
-            new Notification('Pengingat TugasKu by Erick', { body: `Tugas "${t.title}" jatuh tempo kurang dari 1 jam lagi!` });
-            notifiedTasks.add(t.id);
-          }
-        }
-      });
-
-      const total = tasks.length;
-      const percent = total > 0 ? Math.round((doneCount / total) * 100) : 0;
-
-      document.getElementById('statTotal').textContent = total;
-      document.getElementById('statPending').textContent = pendingCount;
-      document.getElementById('statUrgent').textContent = urgentCount;
-      document.getElementById('statDone').textContent = doneCount;
-      document.getElementById('statPercentLabel').textContent = `${percent}%`;
-      document.getElementById('progressBarFill').style.width = `${percent}%`;
-
-      const banner = document.getElementById('urgentBanner');
-      if (urgentCount > 0) {
-        banner.classList.remove('hidden');
-        document.getElementById('urgentBannerText').textContent = `Perhatian: Terdapat ${urgentCount} tugas mendesak dengan sisa waktu kurang dari 24 jam.`;
-      } else {
-        banner.classList.add('hidden');
-      }
-
-      const filtered = tasks.filter(t => {
-        const matchText = t.title.toLowerCase().includes(query) || t.course.toLowerCase().includes(query) || (t.notes && t.notes.toLowerCase().includes(query));
-        const info = getCountdownInfo(t.deadline, t.done);
-        if (filter === 'pending') return matchText && !t.done;
-        if (filter === 'done') return matchText && t.done;
-        if (filter === 'urgent') return matchText && !t.done && info.urgent;
-        return matchText;
-      });
-
-      const listEl = document.getElementById('taskList');
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="surface-card bg-white py-12 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center">
-            <p class="text-sm font-bold text-slate-600 text-muted">Belum ada tugas pada tampilan ini</p>
-            <p class="text-xs text-slate-400 mt-1">Ketuk tombol "+ Buat Tugas Baru" untuk mulai mencatat jadwal kuliah Anda.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const prioColors = {
-        Tinggi: 'bg-rose-500/15 text-rose-500 border border-rose-500/30',
-        Sedang: 'bg-amber-500/15 text-amber-500 border border-amber-500/30',
-        Rendah: 'surface-subtle bg-slate-100 text-slate-500'
-      };
-
-      listEl.innerHTML = filtered.map(t => {
-        const info = getCountdownInfo(t.deadline, t.done);
-        const formattedDate = new Date(t.deadline).toLocaleString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-        return `
-          <div class="surface-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 border-l-4 ${info.border} shadow-xs flex items-start justify-between gap-3.5 transition hover:shadow-md ${t.done ? 'opacity-65' : ''}">
-            <div class="flex items-start gap-3.5 flex-1 min-w-0">
-              <button type="button" onclick="toggleDone('${t.id}')" title="Tandai Selesai" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center flex-shrink-0 transition ${t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-400 hover:border-blue-500'}">
-                ${t.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-              </button>
-              <div class="space-y-1.5 min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-500/15 text-blue-500">${t.course}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${prioColors[t.priority]}">${t.priority}</span>
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${info.badge}">⏳ ${info.text}</span>
-                </div>
-                <h3 class="font-bold text-sm sm:text-base leading-snug break-words ${t.done ? 'line-through text-slate-400' : ''}">${t.title}</h3>
-                <p class="text-xs text-slate-500 text-muted">Batas waktu: <span class="font-semibold">${formattedDate}</span></p>
-                ${t.notes ? `<p class="text-xs text-slate-600 text-muted bg-slate-50 surface-subtle px-3 py-1.5 rounded-lg mt-1.5 break-words">${t.notes}</p>` : ''}
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 flex-shrink-0">
-              <button type="button" onclick="openTaskModal('${t.id}')" title="Edit Tugas" class="p-2 rounded-xl text-slate-400 hover:bg-slate-500/10 hover:text-blue-500 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              </button>
-              <button type="button" onclick="deleteTask('${t.id}')" title="Hapus Tugas" class="p-2 rounded-xl text-slate-400 hover:bg-rose-500/10 hover:text-rose-500 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      localStorage.setItem('tugasku_dark', isDark);
-      showToast(isDark ? 'Mode Gelap aktif' : 'Mode Terang aktif', 'info');
-    }
-
-    function requestNotif() {
-      if (!('Notification' in window)) {
-        showToast('Browser tidak mendukung notifikasi.', 'error');
-        return;
-      }
-      Notification.requestPermission().then(perm => {
-        if (perm === 'granted') showToast('Notifikasi pengingat diaktifkan!', 'success');
-        else showToast('Izin notifikasi ditolak browser.', 'error');
-      });
-    }
-
-    init();
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/StudyMate/sw.js')
-          .then(() => console.log('TugasKu by Erick Pro siap!'))
-          .catch((err) => console.log('Gagal daftar SW:', err));
-      });
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
-              </html>
+</html>
