@@ -56,6 +56,75 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+
+    /* ===== CINEMATIC OPENING ===== */
+    .splash-screen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #050a18;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .splash-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-glow {
+      position: absolute; width: 380px; height: 380px; border-radius: 50%;
+      filter: blur(110px); opacity: 0.45; animation: floatGlow 4s ease-in-out infinite alternate;
+    }
+    .splash-glow-1 { background: #6366f1; top: -80px; left: -60px; }
+    .splash-glow-2 { background: #2dd4bf; bottom: -90px; right: -60px; animation-delay: 0.7s; }
+    .splash-grid {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .splash-content { position: relative; text-align: center; z-index: 2; padding: 20px; }
+    .splash-logo { margin-bottom: 14px; animation: logoPop 0.9s ease forwards; filter: drop-shadow(0 0 24px rgba(56,189,248,0.45)); }
+    .logo-path { stroke-dasharray: 220; stroke-dashoffset: 220; animation: drawPath 1.2s ease forwards; }
+    .splash-title {
+      font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; letter-spacing: 0.14em;
+      background: linear-gradient(90deg, #fff, #38bdf8, #2dd4bf);
+      -webkit-background-clip: text; color: transparent;
+      opacity: 0; animation: fadeUp 0.7s 0.4s ease forwards;
+    }
+    .splash-tagline {
+      color: #cbd5e1; font-size: 0.95rem; letter-spacing: 0.08em; margin-top: 6px;
+      opacity: 0; animation: fadeUp 0.7s 0.6s ease forwards;
+    }
+    .splash-loader { width: 160px; height: 3px; background: rgba(255,255,255,0.12); border-radius: 99px; margin: 20px auto 16px; overflow: hidden; }
+    .splash-loader span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #818cf8, #2dd4bf); animation: loadBar 2.6s ease forwards; }
+    .splash-sound-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(56,189,248,0.45);
+      background: rgba(15,23,42,0.75); color: #e2e8f0; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; backdrop-filter: blur(8px);
+    }
+    .splash-sound-btn:hover { background: rgba(99,102,241,0.3); }
+    @keyframes drawPath { to { stroke-dashoffset: 0; } }
+    @keyframes logoPop { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes loadBar { to { width: 100%; } }
+    @keyframes floatGlow { from { transform: translate(0,0); } to { transform: translate(28px,22px); } }
+
+    /* ===== AUTH SCREEN ===== */
+    .auth-screen {
+      position: fixed; inset: 0; z-index: 500;
+      background: radial-gradient(circle at top right, rgba(99,102,241,0.22), transparent 45%), #070d1f;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .auth-screen.show { display: flex; }
+    .auth-card {
+      width: 100%; max-width: 400px; background: #0d152d; border: 1px solid rgba(148,163,184,0.2);
+      border-radius: 20px; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .auth-brand { text-align: center; margin-bottom: 20px; }
+    .auth-brand h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #fff; }
+    .auth-brand p { font-size: 0.82rem; color: #94a3b8; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #111a34; padding: 4px; border-radius: 10px; margin-bottom: 16px; }
+    .auth-tab { padding: 8px; border: none; border-radius: 8px; background: transparent; color: #94a3b8; font-weight: 600; cursor: pointer; }
+    .auth-tab.active { background: #6366f1; color: #fff; }
+
+    /* ===== MAIN APP ===== */
     .app-layout { display: flex; min-height: 100vh; }
     .sidebar {
       width: 264px; background: var(--bg-elevated); border-right: 1px solid var(--border);
@@ -82,14 +151,14 @@
     .nav-item:hover { background: var(--surface-hover); color: var(--text); }
     .nav-item.active { background: rgba(99,102,241,0.16); color: var(--text); border-color: rgba(99,102,241,0.35); }
     .nav-pill { margin-left: auto; font-size: 0.72rem; padding: 2px 7px; border-radius: 99px; background: var(--primary); color: #fff; }
-    .sidebar-footer { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; }
+    .sidebar-footer { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
 
     .main-area { flex: 1; margin-left: 264px; display: flex; flex-direction: column; min-width: 0; }
     .topbar {
       height: 68px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border); background: var(--bg-elevated); position: sticky; top: 0; z-index: 30;
     }
-    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; }
     .page-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; }
     .page-subtitle { font-size: 0.76rem; color: var(--text-muted); }
     .icon-btn {
@@ -125,7 +194,7 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 16px; display: flex; align-items: center; gap: 12px;
     }
-    .stat-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+    .stat-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex-shrink: 0; font-weight: 700; }
     .stat-icon.indigo { background: #4f46e5; }
     .stat-icon.turquoise { background: #0d9488; }
     .stat-icon.amber { background: #d97706; }
@@ -169,7 +238,6 @@
     .badge { font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: rgba(99,102,241,0.18); color: var(--blue); }
     .badge.ok { background: rgba(45,212,191,0.18); color: var(--accent); }
     .badge.warn { background: rgba(245,158,11,0.18); color: var(--amber); }
-    .badge.danger { background: rgba(239,68,68,0.18); color: var(--danger); }
     .list-stack { display: flex; flex-direction: column; gap: 8px; }
     .list-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -204,7 +272,7 @@
     .chat-bubble.user { background: var(--primary); color: #fff; align-self: flex-end; }
     .chat-form { display: flex; gap: 8px; }
 
-    .toast-container { position: fixed; bottom: 16px; right: 16px; z-index: 90; display: flex; flex-direction: column; gap: 6px; }
+    .toast-container { position: fixed; bottom: 16px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 6px; }
     .toast { background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 0.84rem; }
 
     .mobile-only { display: none; }
@@ -225,6 +293,57 @@
   </style>
 </head>
 <body>
+  <!-- CINEMATIC OPENING ANIMATION + SOUND -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-glow splash-glow-1"></div>
+    <div class="splash-glow splash-glow-2"></div>
+    <div class="splash-grid"></div>
+    <div class="splash-content">
+      <div class="splash-logo">
+        <svg viewBox="0 0 80 80" width="76" height="76" fill="none">
+          <path d="M40 12L72 28L40 44L8 28L40 12Z" stroke="url(#g1)" stroke-width="4" stroke-linejoin="round" class="logo-path"/>
+          <path d="M20 35V53C20 53 28 62 40 62C52 62 60 53 60 53V35" stroke="url(#g2)" stroke-width="4" stroke-linecap="round" class="logo-path"/>
+          <path d="M72 28V48" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" class="logo-path"/>
+          <defs>
+            <linearGradient id="g1" x1="8" y1="12" x2="72" y2="44" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#818cf8"/><stop offset="0.5" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="20" y1="35" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="splash-title">TUGASKU</h1>
+      <p class="splash-tagline">Your Academic Companion</p>
+      <div class="splash-loader"><span></span></div>
+      <button id="splash-sound-btn" class="splash-sound-btn">🔊 Aktifkan Suara Opening</button>
+    </div>
+  </div>
+
+  <!-- LOGIN / REGISTER SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h2>TUGASKU <span class="badge-ver">2.0</span></h2>
+        <p>Your Academic Companion</p>
+      </div>
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active">Masuk</button>
+        <button id="tab-register" class="auth-tab">Daftar</button>
+      </div>
+      <form id="auth-form" class="form-stack">
+        <label id="auth-name-wrap" style="display:none">Nama Lengkap<input id="auth-name" type="text" placeholder="Nama lengkap mahasiswa" /></label>
+        <label>Email<input id="auth-email" type="email" placeholder="nama@ung.ac.id" required /></label>
+        <label>Password<input id="auth-pass" type="password" placeholder="Minimal 4 karakter" required minlength="4" /></label>
+        <button id="auth-submit" type="submit" class="btn btn-primary" style="width:100%;margin-top:4px">Masuk ke TUGASKU 2.0</button>
+      </form>
+      <button id="btn-guest" class="btn btn-ghost" style="width:100%;margin-top:10px">Masuk sebagai Tamu</button>
+      <p class="muted-text" style="text-align:center;margin-top:12px;font-size:0.75rem">Akun lokal tersimpan di perangkat ini hingga backend Supabase diaktifkan.</p>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
   <div class="app-layout">
     <aside id="sidebar" class="sidebar">
       <div class="brand">
@@ -247,6 +366,7 @@
       </nav>
       <div class="sidebar-footer">
         <button class="nav-item" data-view="settings"><i data-lucide="settings"></i><span>Profil &amp; Pengaturan</span></button>
+        <button id="btn-logout" class="nav-item" style="color:var(--danger)"><i data-lucide="log-out"></i><span>Keluar Akun</span></button>
       </div>
     </aside>
     <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
@@ -261,6 +381,7 @@
           </div>
         </div>
         <div class="topbar-right">
+          <button id="sound-toggle-btn" class="icon-btn" title="Tes / Toggle Suara">🔊</button>
           <button id="theme-toggle-btn" class="icon-btn" title="Ganti Tema">◐</button>
           <button class="profile-chip" data-view="settings">
             <span id="topbar-avatar" class="avatar">E</span>
@@ -270,7 +391,6 @@
       </header>
 
       <main class="content">
-        <!-- DASHBOARD -->
         <section id="view-dashboard" class="view active">
           <div class="hero-card">
             <div>
@@ -310,7 +430,6 @@
           </div>
         </section>
 
-        <!-- TUGAS -->
         <section id="view-tasks" class="view">
           <div class="toolbar">
             <input id="task-search" class="search-input" type="text" placeholder="Cari tugas, mata kuliah, atau dosen..." />
@@ -326,7 +445,6 @@
           <div id="tasks-container" class="cards-grid"></div>
         </section>
 
-        <!-- KALENDER -->
         <section id="view-calendar" class="view">
           <div class="card">
             <div class="card-header">
@@ -346,7 +464,6 @@
           </div>
         </section>
 
-        <!-- MATA KULIAH -->
         <section id="view-courses" class="view">
           <div class="toolbar">
             <p class="muted-text">Kelola jadwal, dosen pengampu, dan catatan mata kuliah.</p>
@@ -355,7 +472,6 @@
           <div id="courses-container" class="cards-grid"></div>
         </section>
 
-        <!-- INFORMASI NASIONAL -->
         <section id="view-info" class="view">
           <div class="notice-banner">
             <strong>Direktori Resmi Nasional:</strong> Sinkronisasi otomatis API/RSS (Kemdiktisaintek, KIP Kuliah, LPDP, Simbelmawa, BRIN, Bank Indonesia) siap dihubungkan ke Supabase Edge Functions.
@@ -373,7 +489,6 @@
           <div id="info-container" class="cards-grid"></div>
         </section>
 
-        <!-- SERTIFIKAT -->
         <section id="view-certificates" class="view">
           <div class="toolbar">
             <input id="cert-search" class="search-input" type="text" placeholder="Cari sertifikat atau penyelenggara..." />
@@ -387,7 +502,6 @@
           <div id="certs-container" class="cards-grid"></div>
         </section>
 
-        <!-- FOKUS -->
         <section id="view-focus" class="view">
           <div class="dashboard-grid">
             <div class="card" style="text-align:center">
@@ -411,7 +525,6 @@
           </div>
         </section>
 
-        <!-- AI ASSISTANT -->
         <section id="view-assistant" class="view">
           <div class="card">
             <div class="card-header"><h3>AI Study Assistant</h3><span class="badge warn">Backend Belum Terhubung</span></div>
@@ -425,7 +538,6 @@
           </div>
         </section>
 
-        <!-- SETTINGS -->
         <section id="view-settings" class="view">
           <div class="dashboard-grid">
             <div class="card">
@@ -446,7 +558,7 @@
               </form>
             </div>
             <div class="card">
-              <div class="card-header"><h3>Pengaturan</h3></div>
+              <div class="card-header"><h3>Pengaturan &amp; Suara</h3></div>
               <div class="form-stack">
                 <label>Tema
                   <select id="setting-theme">
@@ -454,6 +566,7 @@
                     <option value="light">Light Mode (Putih)</option>
                   </select>
                 </label>
+                <button id="btn-replay-opening" class="btn btn-ghost">▶ Putar Ulang Opening + Suara</button>
                 <button id="btn-export-data" class="btn btn-ghost">Backup Data (JSON)</button>
                 <button id="btn-reset-data" class="btn btn-danger">Hapus Semua Data Lokal</button>
               </div>
@@ -525,16 +638,170 @@
 
   <script>
     (() => {
+      // ===== CINEMATIC OPENING SOUND (Web Audio API) =====
+      function playOpeningSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+
+          // 1. Ambient whoosh (filtered noise)
+          const bufLen = ctx.sampleRate * 1.4;
+          const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(180, now);
+          filter.frequency.exponentialRampToValueAtTime(1400, now + 0.9);
+          filter.Q.value = 1.6;
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, now);
+          nGain.gain.linearRampToValueAtTime(0.07, now + 0.45);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+          noise.connect(filter).connect(nGain).connect(ctx.destination);
+          noise.start(now);
+
+          // 2. Electronic pulse (low sine)
+          const pulse = ctx.createOscillator();
+          const pGain = ctx.createGain();
+          pulse.type = 'sine';
+          pulse.frequency.setValueAtTime(110, now + 0.35);
+          pulse.frequency.exponentialRampToValueAtTime(220, now + 0.65);
+          pGain.gain.setValueAtTime(0.001, now + 0.35);
+          pGain.gain.linearRampToValueAtTime(0.11, now + 0.45);
+          pGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+          pulse.connect(pGain).connect(ctx.destination);
+          pulse.start(now + 0.35);
+          pulse.stop(now + 0.9);
+
+          // 3. Futuristic sonic chime (chord)
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            const t = now + 0.75 + i * 0.06;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.055, t + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.0008, t + 1.15);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 1.2);
+          });
+
+          // 4. Transition sweep
+          const sw = ctx.createOscillator();
+          const sGain = ctx.createGain();
+          sw.type = 'sine';
+          sw.frequency.setValueAtTime(300, now + 1.6);
+          sw.frequency.exponentialRampToValueAtTime(1200, now + 2.3);
+          sGain.gain.setValueAtTime(0.001, now + 1.6);
+          sGain.gain.linearRampToValueAtTime(0.04, now + 1.9);
+          sGain.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+          sw.connect(sGain).connect(ctx.destination);
+          sw.start(now + 1.6);
+          sw.stop(now + 2.45);
+        } catch (e) {}
+      }
+
+      // ===== SPLASH CONTROL (ANTI-MACET) =====
+      const splash = document.getElementById('splash-screen');
+      const authScreen = document.getElementById('auth-screen');
+      const SESSION_KEY = 'tugasku_v2_session';
+      const USERS_KEY = 'tugasku_v2_users';
       const KEY = 'tugasku_v2_allinone';
+
+      function hideSplash() {
+        if (splash) splash.classList.add('hide');
+        if (!localStorage.getItem(SESSION_KEY) && authScreen) {
+          authScreen.classList.add('show');
+        }
+      }
+      function startOpening(withSound) {
+        if (splash) splash.classList.remove('hide');
+        if (withSound) playOpeningSound();
+        setTimeout(hideSplash, 2700);
+      }
+
+      // Coba putar suara otomatis + tombol pemicu untuk browser HP
+      playOpeningSound();
+      document.getElementById('splash-sound-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playOpeningSound();
+        e.target.textContent = '✓ Suara Opening Diputar';
+      });
+      splash?.addEventListener('click', () => playOpeningSound(), { once: true });
+      setTimeout(hideSplash, 2800);
+
+      // ===== AUTH LOGIC =====
+      let authMode = 'login';
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+      const nameWrap = document.getElementById('auth-name-wrap');
+      const authSubmit = document.getElementById('auth-submit');
+
+      tabLogin.onclick = () => {
+        authMode = 'login';
+        tabLogin.classList.add('active'); tabReg.classList.remove('active');
+        nameWrap.style.display = 'none'; authSubmit.textContent = 'Masuk ke TUGASKU 2.0';
+      };
+      tabReg.onclick = () => {
+        authMode = 'register';
+        tabReg.classList.add('active'); tabLogin.classList.remove('active');
+        nameWrap.style.display = 'flex'; authSubmit.textContent = 'Daftar Akun Baru';
+      };
+
       const defaults = {
-        theme: 'dark',
+        theme: 'dark', sound: true,
         profile: { name: 'Erikh Kurniawan Dako', email: '', nim: '01301425068', semester: '4', univ: 'Universitas Negeri Gorontalo', faculty: 'Fakultas Ilmu Pendidikan', major: 'Manajemen Pendidikan' },
         tasks: [], courses: [], certificates: [], events: [], focusHistory: [], activity: []
       };
       const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || JSON.parse(JSON.stringify(defaults)); } catch { return JSON.parse(JSON.stringify(defaults)); } };
       let state = load();
-      let calDate = new Date();
-      let tInt = null, tSec = 25 * 60, tMode = 'focus';
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+      document.getElementById('auth-form').onsubmit = (e) => {
+        e.preventDefault();
+        const email = document.getElementById('auth-email').value.trim().toLowerCase();
+        const pass = document.getElementById('auth-pass').value;
+        const users = JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+        if (authMode === 'register') {
+          const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+          users[email] = { name, pass };
+          localStorage.setItem(USERS_KEY, JSON.stringify(users));
+          state.profile.name = name; state.profile.email = email; save();
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ email, name }));
+          authScreen.classList.remove('show');
+          renderAll(); toast('Akun berhasil dibuat!');
+        } else {
+          if (users[email] && users[email].pass !== pass) {
+            return toast('Password salah.');
+          }
+          const name = users[email]?.name || state.profile.name || email.split('@')[0];
+          state.profile.name = name; state.profile.email = email; save();
+          localStorage.setItem(SESSION_KEY, JSON.stringify({ email, name }));
+          authScreen.classList.remove('show');
+          renderAll(); toast('Selamat datang, ' + name.split(' ')[0]);
+        }
+      };
+      document.getElementById('btn-guest').onclick = () => {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({ guest: true, name: state.profile.name || 'Tamu' }));
+        authScreen.classList.remove('show');
+        renderAll(); toast('Masuk sebagai tamu');
+      };
+      document.getElementById('btn-logout').onclick = () => {
+        localStorage.removeItem(SESSION_KEY);
+        authScreen.classList.add('show');
+        toast('Berhasil keluar');
+      };
+
+      // ===== APP STATE & RENDER =====
+      let calDate = new Date(), tInt = null, tSec = 25 * 60, tMode = 'focus';
       const portals = [
         { title: 'Kemdiktisaintek', cat: 'Informasi Akademik', org: 'Kemdiktisaintek RI', url: 'https://kemdiktisaintek.go.id', desc: 'Informasi resmi pendidikan tinggi nasional.' },
         { title: 'KIP Kuliah', cat: 'Beasiswa', org: 'Kemdiktisaintek RI', url: 'https://kip-kuliah.kemdiktisaintek.go.id', desc: 'Pendaftaran bantuan biaya pendidikan KIP Kuliah.' },
@@ -544,7 +811,6 @@
         { title: 'Bank Indonesia', cat: 'Beasiswa', org: 'Bank Indonesia', url: 'https://www.bi.go.id', desc: 'Informasi resmi beasiswa Bank Indonesia.' },
         { title: 'Seminar & Webinar Nasional', cat: 'Seminar & Webinar', org: 'Menunggu Feed API', url: 'https://www.brin.go.id', desc: 'Akan terisi otomatis setelah backend Supabase aktif.' }
       ];
-      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
       const icons = () => { try { if (window.lucide) lucide.createIcons(); } catch {} };
       const toast = (m) => { const c = document.getElementById('toast-container'); const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; c.appendChild(d); setTimeout(() => d.remove(), 2600); };
       const log = (t) => { state.activity.unshift({ text: t, time: new Date().toLocaleString('id-ID') }); state.activity = state.activity.slice(0, 8); save(); };
@@ -565,9 +831,7 @@
       function renderAll() {
         applyTheme();
         const done = state.tasks.filter(t => t.status === 'Selesai').length;
-        const tot = state.tasks.length;
-        const act = tot - done;
-        const pct = tot ? Math.round((done / tot) * 100) : 0;
+        const tot = state.tasks.length, act = tot - done, pct = tot ? Math.round((done / tot) * 100) : 0;
         document.getElementById('hero-name').textContent = state.profile.name || 'Mahasiswa';
         document.getElementById('hero-meta').textContent = `${state.profile.major || ''} • ${state.profile.univ || ''}`;
         document.getElementById('topbar-name').textContent = (state.profile.name || 'M').split(' ')[0];
@@ -635,12 +899,14 @@
       window.__delC = (id) => { state.courses = state.courses.filter(x => x.id !== id); log('Hapus matkul'); renderAll(); };
       window.__delS = (id) => { state.certificates = state.certificates.filter(x => x.id !== id); log('Hapus sertifikat'); renderAll(); };
 
-      document.querySelectorAll('.nav-item, .profile-chip').forEach(b => b.onclick = () => go(b.dataset.view));
+      document.querySelectorAll('.nav-item[data-view], .profile-chip').forEach(b => b.onclick = () => go(b.dataset.view));
       document.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => go(b.dataset.goto));
       document.getElementById('open-sidebar').onclick = () => { document.getElementById('sidebar').classList.add('open'); document.getElementById('sidebar-backdrop').classList.add('show'); };
       document.getElementById('close-sidebar').onclick = document.getElementById('sidebar-backdrop').onclick = () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-backdrop').classList.remove('show'); };
       document.getElementById('theme-toggle-btn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); };
       document.getElementById('setting-theme').onchange = (e) => { state.theme = e.target.value; save(); applyTheme(); };
+      document.getElementById('sound-toggle-btn').onclick = () => { playOpeningSound(); toast('Memutar suara opening'); };
+      document.getElementById('btn-replay-opening').onclick = () => startOpening(true);
 
       const openM = id => document.getElementById(id).classList.add('open');
       const closeM = id => document.getElementById(id).classList.remove('open');
@@ -650,8 +916,8 @@
       document.getElementById('btn-open-cert-modal').onclick = () => openM('modal-cert');
       document.getElementById('btn-add-event').onclick = () => openM('modal-event');
 
-      document.getElementById('task-form').onsubmit = (e) => { e.preventDefault(); state.tasks.push({ id: Date.now() + '', name: taskName(), desc: document.getElementById('task-desc').value, course: document.getElementById('task-course').value, lecturer: document.getElementById('task-lecturer').value, deadline: document.getElementById('task-deadline').value, priority: document.getElementById('task-priority').value, status: document.getElementById('task-status').value }); log('Tambah tugas: ' + taskName()); e.target.reset(); closeM('modal-task'); toast('Tugas disimpan'); renderAll(); };
       const taskName = () => document.getElementById('task-name').value.trim();
+      document.getElementById('task-form').onsubmit = (e) => { e.preventDefault(); state.tasks.push({ id: Date.now() + '', name: taskName(), desc: document.getElementById('task-desc').value, course: document.getElementById('task-course').value, lecturer: document.getElementById('task-lecturer').value, deadline: document.getElementById('task-deadline').value, priority: document.getElementById('task-priority').value, status: document.getElementById('task-status').value }); log('Tambah tugas: ' + taskName()); e.target.reset(); closeM('modal-task'); toast('Tugas disimpan'); renderAll(); };
       document.getElementById('course-form').onsubmit = (e) => { e.preventDefault(); const n = document.getElementById('course-name').value.trim(); state.courses.push({ id: Date.now() + '', name: n, lecturer: document.getElementById('course-lecturer').value, schedule: document.getElementById('course-schedule').value, desc: document.getElementById('course-desc').value }); log('Tambah matkul: ' + n); e.target.reset(); closeM('modal-course'); toast('Mata kuliah disimpan'); renderAll(); };
       document.getElementById('cert-form').onsubmit = (e) => { e.preventDefault(); const n = document.getElementById('cert-title').value.trim(); state.certificates.push({ id: Date.now() + '', title: n, org: document.getElementById('cert-org').value, date: document.getElementById('cert-date').value, cat: document.getElementById('cert-cat').value, no: document.getElementById('cert-no').value }); log('Tambah sertifikat: ' + n); e.target.reset(); closeM('modal-cert'); toast('Sertifikat disimpan'); renderAll(); };
       document.getElementById('event-form').onsubmit = (e) => { e.preventDefault(); state.events.push({ id: Date.now() + '', title: document.getElementById('event-title').value.trim(), date: document.getElementById('event-date').value, type: document.getElementById('event-type').value }); log('Tambah agenda'); e.target.reset(); closeM('modal-event'); renderCal(); toast('Agenda disimpan'); };
@@ -666,7 +932,7 @@
 
       const updT = () => { document.getElementById('timer-display').textContent = String(Math.floor(tSec / 60)).padStart(2, '0') + ':' + String(tSec % 60).padStart(2, '0'); };
       document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-mode]').forEach(x => x.classList.remove('active')); b.classList.add('active'); tMode = b.dataset.mode; clearInterval(tInt); tInt = null; tSec = (tMode === 'focus' ? 25 : tMode === 'short' ? 5 : 15) * 60; updT(); });
-      document.getElementById('timer-start').onclick = () => { if (tInt) return; tInt = setInterval(() => { if (tSec > 0) { tSec--; updT(); } else { clearInterval(tInt); tInt = null; if (tMode === 'focus') { state.focusHistory.unshift({ minutes: 25, date: new Date().toISOString().slice(0, 10), time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) }); log('Selesai fokus 25 mnt'); renderAll(); } toast('Sesi selesai!'); } }, 1000); };
+      document.getElementById('timer-start').onclick = () => { if (tInt) return; tInt = setInterval(() => { if (tSec > 0) { tSec--; updT(); } else { clearInterval(tInt); tInt = null; playOpeningSound(); if (tMode === 'focus') { state.focusHistory.unshift({ minutes: 25, date: new Date().toISOString().slice(0, 10), time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) }); log('Selesai fokus 25 mnt'); renderAll(); } toast('Sesi selesai!'); } }, 1000); };
       document.getElementById('timer-pause').onclick = () => { clearInterval(tInt); tInt = null; };
       document.getElementById('timer-reset').onclick = () => { clearInterval(tInt); tInt = null; tSec = (tMode === 'focus' ? 25 : tMode === 'short' ? 5 : 15) * 60; updT(); };
 
